@@ -1,7 +1,5 @@
 {
-  "checked": 29938523,
-  "queued": {
-    "[\"EUR/USD\",\"1H\",29938500,false,\"bos\"]": 29938500
-  },
+  "checked": 29938563,
+  "queued": {},
   "started": 29918410
 }
