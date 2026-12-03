@@ -1,5 +1,7 @@
 {
-  "checked": 29938911,
-  "queued": {},
+  "checked": 29938999,
+  "queued": {
+    "[\"GBP/USD\",\"Daily\",29938920,false,\"bos\"]": 29938920
+  },
   "started": 29918410
 }
