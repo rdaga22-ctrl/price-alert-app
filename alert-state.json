@@ -1,5 +1,7 @@
 {
-  "checked": 29938181,
-  "queued": {},
+  "checked": 29938217,
+  "queued": {
+    "[\"XAU/USD\",\"1H\",29938200,true,\"bos\"]": 29938200
+  },
   "started": 29918410
 }
