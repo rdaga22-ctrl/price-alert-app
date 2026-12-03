@@ -1,5 +1,7 @@
 {
-  "checked": 29937692,
-  "queued": {},
+  "checked": 29937814,
+  "queued": {
+    "[\"GBP/USD\",\"1H\",29937720,false,\"bos\"]": 29937720
+  },
   "started": 29918410
 }
