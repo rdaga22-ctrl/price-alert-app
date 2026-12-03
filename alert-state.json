@@ -1,8 +1,5 @@
 {
-  "checked": 29938155,
-  "queued": {
-    "[\"EUR/GBP\",\"1H\",29937060,false,\"return\"]": 29938055,
-    "[\"EUR/GBP\",\"4H\",29937240,false,\"return\"]": 29938125
-  },
+  "checked": 29938181,
+  "queued": {},
   "started": 29918410
 }
