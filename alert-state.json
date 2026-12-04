@@ -1,5 +1,7 @@
 {
-  "checked": 29939295,
-  "queued": {},
+  "checked": 29939381,
+  "queued": {
+    "[\"AUD/USD\",\"1H\",29939340,false,\"bos\"]": 29939340
+  },
   "started": 29918410
 }
