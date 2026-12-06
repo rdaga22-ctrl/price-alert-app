@@ -1,26 +1,58 @@
 import json
 import os
 import sys
+import tempfile
 import time
 from datetime import UTC, datetime
 from pathlib import Path
 
-from scan_market import SYMBOLS, fetch, scan
+from scan_market import SYMBOLS, attach_candle_evidence, fetch, part7_scan, scan
 from telegram_alerts import send_alert
 
 STATE = Path("alert-state.json")
 PENDING = Path(os.environ.get("RUNNER_TEMP", ".")) / "price-alert-pending.json"
 
 
+def save_state(state, indent=None):
+    """Publish a complete checkpoint or leave the previous one in place."""
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=STATE.parent, delete=False
+        ) as handle:
+            temporary = Path(handle.name)
+            handle.write(json.dumps(state, sort_keys=indent is not None, indent=indent) + "\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, STATE)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def prepare():
+    from part7 import enabled_symbols
+
+    experimental = enabled_symbols()
+    if not experimental:
+        return prepare_batch(experimental)
+    # Part 7 claims use a single writer per local checkpoint. Actions has its
+    # existing workflow-level concurrency guard for separate runners.
+    import fcntl
+    with STATE.with_suffix(".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return prepare_batch(experimental)
+
+
+def prepare_batch(experimental):
     now = datetime.now(UTC)
     minute = int(now.timestamp()) // 60
     if not STATE.exists():
-        STATE.write_text(json.dumps({
+        save_state({
             "started": minute,
             "checked": minute,
             "queued": {},
-        }) + "\n")
+        })
         PENDING.write_text("[]\n")
         print("Starting time saved. Historical alerts skipped.")
         return
@@ -34,11 +66,11 @@ def prepare():
     time.sleep(61)
     five_minute = fetch(key, "5min", 4200)
 
+    cutoff = max(state["started"], state["checked"] - 10)
     events = []
     for symbol in SYMBOLS:
-        scan(symbol, hourly[symbol], five_minute[symbol], now, events)
+        scan(symbol, hourly[symbol], five_minute[symbol], now, events, context_after=cutoff)
 
-    cutoff = max(state["started"], state["checked"] - 10)
     queued = {
         event_id: stamp for event_id, stamp in state["queued"].items()
         if stamp > cutoff
@@ -51,8 +83,24 @@ def prepare():
             pending.append(event)
             queued[event_id] = stamp
 
+    if experimental:
+        from part7 import stage
+
+        for symbol in sorted(experimental.difference(SYMBOLS)):
+            time.sleep(61)
+            hourly.update(fetch(key, "1h", 1200, (symbol,)))
+            time.sleep(61)
+            five_minute.update(fetch(key, "5min", 4200, (symbol,)))
+        entries = [event for symbol in sorted(experimental)
+                   for event in part7_scan(symbol, hourly[symbol], five_minute[symbol], now)]
+        seen = state.setdefault("part7_claims", {})
+        for event in stage(entries, seen, cutoff, minute):
+            symbol = event["group"][0]
+            attach_candle_evidence(event, hourly[symbol], five_minute[symbol])
+            pending.append(event)
+
     state.update(checked=minute, queued=queued)
-    STATE.write_text(json.dumps(state, sort_keys=True, indent=2) + "\n")
+    save_state(state, indent=2)
     PENDING.write_text(json.dumps(pending) + "\n")
     print(f"{len(pending)} new alerts prepared.")
 

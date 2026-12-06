@@ -13,9 +13,9 @@ SYMBOLS = ("EUR/USD", "USD/JPY", "AUD/USD", "GBP/USD",
            "USD/CAD", "EUR/GBP", "XAU/USD")
 
 
-def fetch(key, interval, count):
+def fetch(key, interval, count, symbols=SYMBOLS):
     query = urlencode({
-        "symbol": ",".join(SYMBOLS),
+        "symbol": ",".join(symbols),
         "interval": interval,
         "outputsize": count,
         "timezone": "UTC",
@@ -29,7 +29,7 @@ def fetch(key, interval, count):
         raise SystemExit(f"Twelve Data request failed for {interval}.") from None
 
     candles = {}
-    for symbol in SYMBOLS:
+    for symbol in symbols:
         result = data.get(symbol, {})
         if result.get("status") != "ok" or not result.get("values"):
             code = result.get("code", data.get("code"))
@@ -46,7 +46,7 @@ def as_bars(values, minutes):
             end = (start.astimezone(NEW_YORK) + timedelta(days=1)).astimezone(UTC)
         else:
             end = start + timedelta(minutes=minutes)
-        bars.append(Candle(int(end.timestamp()) // 60, *prices))
+        bars.append(Candle(int(end.timestamp()) // 60, *prices, start=int(start.timestamp()) // 60))
     return bars
 
 
@@ -65,7 +65,39 @@ def qualifies(bos, daily, four_hour):
     return day in (direction, "range") and trend_at(four_hour, bos.end) == direction
 
 
-def scan(symbol, hourly, five_minute, now, alert_events=None):
+def attach_candle_evidence(event, hourly, five_minute):
+    """Keep the provider OHLC values used by the scan through the event time."""
+    end = event["end"] if "end" in event else event["id"][2]
+    evidence = {}
+    for label, minutes, rows in (("1h", 60, hourly), ("5min", 5, five_minute)):
+        evidence[label] = [
+            {field: row[field] for field in ("datetime", "open", "high", "low", "close")}
+            for row in rows
+            if datetime.fromisoformat(row["datetime"]).replace(tzinfo=UTC).timestamp() // 60 + minutes <= end
+        ]
+    event["candle_evidence"] = evidence
+
+
+def part7_scan(symbol, hourly, five_minute, now):
+    from part7 import evaluate
+
+    hours = closed_candles(hourly, 60, now)
+    five = closed_candles(five_minute, 5, now)
+    # Shift the grid to produce 15m closes at :10, :25, :40, :55.
+    offset = timedelta(minutes=10)
+    shifted = combine({start-offset: prices for start, prices in five.items()}, 5, 15, now-offset)
+    frames = {
+        "Daily": as_bars(combine(hours, 60, 1440, now), 1440),
+        "4H": as_bars(combine(hours, 60, 240, now), 240),
+        "1H": as_bars(hours, 60),
+        "15m": as_bars({start+offset: prices for start, prices in shifted.items()}, 15),
+        "5m": as_bars(five, 5),
+    }
+    return evaluate(symbol, frames)
+
+
+def scan(symbol, hourly, five_minute, now, alert_events=None, context_after=None):
+    raw_hourly, raw_five_minute = hourly, five_minute
     hourly = closed_candles(hourly, 60, now)
     five_minute = closed_candles(five_minute, 5, now)
     bars = {
@@ -85,6 +117,11 @@ def scan(symbol, hourly, five_minute, now, alert_events=None):
         events = [event for bos in setups
                   for event in replay(bos, bars[frame], bars[smaller])]
         if alert_events is not None:
+            for event in events:
+                if event["id"][-1] == "bos":
+                    event["context"] = {"Daily": {"trend_at_bos": trend_at(results["Daily"][0], event["id"][2])}}
+                if context_after is not None and event.get("end", event["id"][2]) > context_after:
+                    attach_candle_evidence(event, raw_hourly, raw_five_minute)
             alert_events.extend(events)
         report[frame] = (len(bars[frame]), len(setups),
                          sum(event["id"][-1] == "return" for event in events))

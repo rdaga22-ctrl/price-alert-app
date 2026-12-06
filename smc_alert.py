@@ -10,6 +10,7 @@ class Candle:
     high: float
     low: float
     close: float
+    start: int | None = None
 
 
 @dataclass(frozen=True)
@@ -21,6 +22,13 @@ class Break:
     low: float
     high: float
     impulse_bars: int
+
+
+def candle_details(candle):
+    if candle is None:
+        return None
+    return {field: getattr(candle, field) for field in
+            ("start", "end", "open", "high", "low", "close")}
 
 
 def overlaps(candle, low, high):
@@ -39,11 +47,14 @@ def replay(setup, higher, lower):
 
     inside = False
     armed_at = None
+    first_parent_touch = None
     later_bars = (bar for bar in higher if bar.end > setup.end)
     for count, candle in enumerate(later_bars, 1):
         if invalidated(candle, setup.bullish, setup.low, setup.high):
             break
         touching = overlaps(candle, setup.low, setup.high)
+        if touching and first_parent_touch is None:
+            first_parent_touch = candle.end
         if touching and not inside and count > setup.impulse_bars:
             armed_at = candle.end
             break
@@ -71,6 +82,9 @@ def replay(setup, higher, lower):
                     "id": (*key, "return"),
                     "lower_minutes": minutes,
                     "zone": (block.low, block.high),
+                    "main_zone": (setup.low, setup.high),
+                    "parent_touch": armed_at,
+                    "first_parent_touch": first_parent_touch,
                     "watch_price": block.high if setup.bullish else block.low,
                     "end": candle.end,
                 })
