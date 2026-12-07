@@ -7,7 +7,18 @@ from zoneinfo import ZoneInfo
 INDIA = ZoneInfo("Asia/Kolkata")
 
 
+def ist_time(minute):
+    if minute is None:
+        return "unavailable"
+    return datetime.fromtimestamp(minute * 60, UTC).astimezone(INDIA).strftime("%d %b %Y, %H:%M IST")
+
+
 def alert_text(event):
+    if event["id"][-1] == "part7":
+        from part7 import message
+        return message(event, ist_time)
+
+
     symbol, frame, bos_end, bullish, kind = event["id"]
     direction = "Bullish" if bullish else "Bearish"
     headline = "BOS" if kind == "bos" else "zone return"
@@ -21,7 +32,21 @@ def alert_text(event):
     if kind == "return":
         lines.append(f"Confirmed on {event['lower_minutes']}-minute candles")
         lines.append(f"Price level to watch {event['watch_price']:g}")
-    if event.get("daily_unclear"):
+    if kind == "return" and "first_parent_touch" in event:
+        parent_low, parent_high = event["main_zone"]
+        lines.append(f"Parent zone {parent_low:g}–{parent_high:g}")
+        lines.append(f"Refined zone {low:g}–{high:g}")
+        first_touch = event["first_parent_touch"]
+        lines.append(f"First observed parent touch {ist_time(first_touch)}")
+        if event["parent_touch"] > first_touch:
+            lines.append(f"Later parent touch {ist_time(event['parent_touch'])}")
+    daily_trend = event.get("context", {}).get("Daily", {}).get("trend_at_bos")
+    opposite_daily = "bearish" if bullish else "bullish"
+    if kind == "bos":
+        label = daily_trend if daily_trend in ("bullish", "bearish") else "unclear"
+        suffix = " (counter-trend)" if daily_trend == opposite_daily else ""
+        lines.append(f"Daily trend {label}{suffix}")
+    if kind != "bos" and event.get("daily_unclear"):
         lines.append("Daily trend unclear")
     return "\n".join(lines)
 
