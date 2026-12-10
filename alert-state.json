@@ -1,5 +1,8 @@
 {
-  "checked": 29948995,
-  "queued": {},
+  "checked": 29949075,
+  "queued": {
+    "[\"USD/CAD\",\"Daily\",29949000,true,\"bos\"]": 29949000,
+    "[\"USD/JPY\",\"Daily\",29949000,true,\"bos\"]": 29949000
+  },
   "started": 29918410
 }
