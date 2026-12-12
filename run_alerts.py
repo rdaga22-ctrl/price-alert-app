@@ -6,7 +6,10 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 
-from scan_market import SYMBOLS, attach_candle_evidence, fetch, part7_scan, scan
+from candles import closed_candles
+from scan_market import (SYMBOLS, ZONE_RETURN_PAIRS, as_bars, attach_candle_evidence,
+                         fetch, part7_scan, refresh_zone_book, scan)
+from zone_watch import events_for
 from telegram_alerts import send_alert
 
 STATE = Path("alert-state.json")
@@ -42,6 +45,34 @@ def prepare():
     with STATE.with_suffix(".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         return prepare_batch(experimental)
+
+
+def prepare_zones():
+    """Run only FX pairs whose last result calls for a check."""
+    if not STATE.exists():
+        PENDING.write_text("[]\n")
+        return
+    state = json.loads(STATE.read_text())
+    books = state.get("zone_watches", {})
+    now = datetime.now(UTC)
+    minute = int(now.timestamp()) // 60
+    due = tuple(symbol for symbol in ZONE_RETURN_PAIRS
+                if symbol in books and books[symbol]["next_due"] <= minute)
+    if not due:
+        PENDING.write_text("[]\n")
+        return
+    key = os.environ.get("TWELVE_DATA_API_KEY")
+    if not key:
+        raise SystemExit("GitHub could not find the Twelve Data secret.")
+    rows = fetch(key, "5min", 4200, due)
+    pending = []
+    for symbol in due:
+        bars = as_bars(closed_candles(rows[symbol], 5, now), 5)
+        for event in events_for(books[symbol], symbol, bars, minute):
+            attach_candle_evidence(event, [], rows[symbol])
+            pending.append(event)
+    save_state(state, indent=2)
+    PENDING.write_text(json.dumps(pending) + "\n")
 
 
 def prepare_batch(experimental):
@@ -83,6 +114,14 @@ def prepare_batch(experimental):
             pending.append(event)
             queued[event_id] = stamp
 
+    books = state.setdefault("zone_watches", {})
+    for symbol in ZONE_RETURN_PAIRS:
+        book = books.setdefault(symbol, {"zones": {}, "checked": state["checked"]})
+        bars = refresh_zone_book(symbol, hourly[symbol], five_minute[symbol], now, book, book["checked"])
+        for event in events_for(book, symbol, bars, minute):
+            attach_candle_evidence(event, hourly[symbol], five_minute[symbol])
+            pending.append(event)
+
     if experimental:
         from part7 import stage
 
@@ -114,7 +153,9 @@ def deliver():
 if __name__ == "__main__":
     if sys.argv[1:] == ["prepare"]:
         prepare()
+    elif sys.argv[1:] == ["prepare-zones"]:
+        prepare_zones()
     elif sys.argv[1:] == ["deliver"]:
         deliver()
     else:
-        raise SystemExit("Choose prepare or deliver.")
+        raise SystemExit("Choose prepare, prepare-zones or deliver.")
