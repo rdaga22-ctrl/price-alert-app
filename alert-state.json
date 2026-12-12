@@ -1,5 +1,7 @@
 {
-  "checked": 29950879,
-  "queued": {},
+  "checked": 29950926,
+  "queued": {
+    "[\"USD/JPY\",\"1H\",29950920,true,\"bos\"]": 29950920
+  },
   "started": 29918410
 }
