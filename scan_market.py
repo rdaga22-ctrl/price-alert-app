@@ -6,11 +6,11 @@ from urllib.parse import urlencode
 from urllib.request import urlopen
 
 from candles import closed_candles, combine, NEW_YORK
-from smc_alert import Candle, replay
+from smc_alert import Candle, replay_lifecycle
 from structure import scan_structure
 
 SYMBOLS = ("EUR/USD", "USD/JPY", "AUD/USD", "GBP/USD",
-           "USD/CAD", "EUR/GBP", "XAU/USD")
+           "EUR/GBP", "XAU/USD")
 
 
 def fetch(key, interval, count, symbols=SYMBOLS):
@@ -52,7 +52,7 @@ def as_bars(values, minutes):
 
 def trend_at(changes, end):
     return next((trend for timestamp, trend in reversed(changes)
-                 if timestamp <= end), None)
+                 if timestamp < end), None)
 
 
 def qualifies(bos, daily, four_hour):
@@ -111,11 +111,24 @@ def scan(symbol, hourly, five_minute, now, alert_events=None, context_after=None
     results = {frame: scan_structure(symbol, frame, bars[frame])
                for frame in lower}
     report = {}
+    higher_zones = []
     for frame, smaller in lower.items():
         setups = [bos for bos in results[frame][1]
                   if qualifies(bos, results["Daily"][0], results["4H"][0])]
-        events = [event for bos in setups
-                  for event in replay(bos, bars[frame], bars[smaller])]
+        events = []
+        for bos in setups:
+            replayed, closed_at = replay_lifecycle(bos, bars[frame], bars[smaller])
+            if frame in ("Daily", "4H"):
+                tapped = replayed[-1]["id"][-1] == "return"
+                higher_zones.append((bos, closed_at, tapped))
+            for event in replayed:
+                if frame == "1H" and event["id"][-1] == "return":
+                    end = event["end"]
+                    if any(parent.bullish == bos.bullish and parent.end < end
+                           and (consumed is None or consumed > end or consumed == end and tapped)
+                           for parent, consumed, tapped in higher_zones):
+                        continue
+                events.append(event)
         if alert_events is not None:
             for event in events:
                 if event["id"][-1] == "bos":

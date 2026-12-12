@@ -1,4 +1,4 @@
-from smc_alert import Break
+from smc_alert import Break, impulse_origin
 
 
 def scan_structure(symbol, timeframe, candles):
@@ -34,7 +34,6 @@ def scan_structure(symbol, timeframe, candles):
 
         bullish = trend == "bullish"
         level_index = highs[-1] if bullish else lows[-1]
-        origin = lows[-1] if bullish else highs[-1]
         level = high if bullish else low
         previous_close = candles[index - 1].close
         crossed = (
@@ -42,10 +41,11 @@ def scan_structure(symbol, timeframe, candles):
             else previous_close >= level > candle.close
         )
         key = (bullish, level_index)
-        if not crossed or key in consumed or not (level_index < origin < index):
+        if not crossed or key in consumed:
             continue
         consumed.add(key)
-        if origin < 14:
+        origin = impulse_origin(candles, index, bullish)
+        if origin is None or origin < 14 or origin == index:
             continue
 
         before = candles[origin - 14:origin]
