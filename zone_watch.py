@@ -129,6 +129,24 @@ def break_level(bars, i, bullish):
     return swing if crossed else None
 
 
+def impulse_source(bars, index, bullish):
+    """Return the candle before the contiguous advance into the BOS."""
+    # The BOS candle is already part of the impulse by its closing break.
+    index -= 1
+    while index > 0:
+        bar, previous = bars[index], bars[index-1]
+        if bar.start != previous.end:
+            return None
+        if bullish:
+            advances = bar.close > previous.close and bar.high > previous.high
+        else:
+            advances = bar.close < previous.close and bar.low < previous.low
+        if not advances:
+            return bar
+        index -= 1
+    return None
+
+
 def events_for(state, symbol, bars, now):
     recent = now - RECENT_BOS_DAYS*24*60
     records = sorted(state["zones"].values(), key=lambda r: (r["zone"]["end"] < recent, -r["zone"]["end"]))
@@ -161,10 +179,12 @@ def events_for(state, symbol, bars, now):
             if r["state"] == "watch":
                 level = break_level(bars, i, buy)
                 if level is not None:
-                    source = bars[i-1]
-                    swing_price, swing_time = level
-                    r.update(state="block", bos=bar.end, swing=swing_price,
-                             swing_time=swing_time, block=[source.low, source.high])
+                    source = impulse_source(bars, i, buy)
+                    if source is not None:
+                        swing_price, swing_time = level
+                        r.update(state="block", bos=bar.end, swing=swing_price,
+                                 swing_time=swing_time, block_time=source.end,
+                                 block=[source.low, source.high])
             elif r["state"] == "block" and bar.end > r["bos"]:
                 low, high = r["block"]
                 if overlaps(bar, low, high):
@@ -172,7 +192,7 @@ def events_for(state, symbol, bars, now):
                     r["state"] = "done"
                     yield {**base, "id": (*key, "zone_tap"), "bos": r["bos"],
                            "swing": r["swing"], "swing_time": r["swing_time"],
-                           "block": r["block"], "tap_price": price}
+                           "block": r["block"], "block_time": r.get("block_time"), "tap_price": price}
     if bars:
         completed = [bar for bar in bars if bar.end <= now]
         if completed:

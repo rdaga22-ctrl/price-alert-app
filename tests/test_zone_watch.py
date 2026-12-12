@@ -4,7 +4,7 @@ from datetime import datetime
 
 from smc_alert import Break, Candle
 from telegram_alerts import alert_text
-from zone_watch import cadence, events_for, remember, zone_id
+from zone_watch import cadence, events_for, impulse_source, remember, zone_id
 
 
 def stamp(time, day=11):
@@ -17,19 +17,22 @@ def candle(time, high, low, close, opening=None):
 
 
 def fixture(tap=True):
+    # The 17:50–18:05 bars and successful 18:25 tap use supplied OHLC.
+    # The arrival and intervening context remain synthetic.
     bars = [candle("15:35", 1.085, 1.0839, 1.0845)]
     bars += [Candle(end, 1.0832, 1.0835, 1.083, 1.0832, end-5)
              for end in range(stamp("15:40"), stamp("17:45"), 5)]
     bars += [
         candle("17:45", 1.083, 1.08234, 1.0828),
-        candle("17:50", 1.083, 1.0827, 1.0828),
-        candle("17:55", 1.083, 1.0827, 1.0828),
-        candle("18:00", 1.08306, 1.08294, 1.083, 1.083),
-        candle("18:05", 1.083, 1.0821, 1.08219, 1.083),
+        candle("17:50", 1.08320, 1.08282, 1.08298, 1.08317),
+        candle("17:55", 1.08300, 1.08246, 1.08247, 1.08297),
+        candle("18:00", 1.08263, 1.08243, 1.08244, 1.08245),
+        candle("18:05", 1.08243, 1.08202, 1.08219, 1.08243),
         candle("18:10", 1.0825, 1.082, 1.0823),
         candle("18:15", 1.0825, 1.082, 1.0823),
         candle("18:20", 1.0825, 1.082, 1.0823),
-        candle("18:25", 1.08294 if tap else 1.0825, 1.082, 1.0823),
+        (candle("18:25", 1.08294, 1.08238, 1.08278, 1.08257)
+         if tap else candle("18:25", 1.0825, 1.082, 1.0823)),
     ]
     return bars
 
@@ -59,13 +62,24 @@ class ZoneWatchTests(unittest.TestCase):
         self.assertEqual(walk(state, key, bars, "18:00"), ("watch", []))
         self.assertEqual(walk(state, key, bars, "18:05"), ("block", []))
         self.assertEqual(state["zones"][key]["swing"], 1.08234)
+        self.assertEqual(state["zones"][key]["block"], [1.08282, 1.08320])
+        self.assertEqual(state["zones"][key]["block_time"], stamp("17:50"))
         self.assertEqual(walk(state, key, bars, "18:20"), ("block", []))
         phase, second = walk(state, key, bars, "18:25")
         self.assertEqual(phase, "done")
         self.assertEqual([alert_text(e) for e in second], [
             "EUR/USD • 4H\nZone 1.08449–1.0879\n5m BOS 11 Dec 2026, 18:05 IST • swing 1.08234\n"
-            "5m block 1.08294–1.08306\nTap 11 Dec 2026, 18:25 IST • 1.08294"])
+            "5m block 1.08282–1.0832\nTap 11 Dec 2026, 18:25 IST • 1.08282"])
         self.assertEqual(walk(state, key, bars, "18:25"), ("done", []))
+
+    def test_impulse_source_mirrors_bullish_and_respects_data_gaps(self):
+        bearish = fixture()
+        index = next(i for i, bar in enumerate(bearish) if bar.end == stamp("18:05"))
+        bullish = [Candle(b.end, -b.open, -b.low, -b.high, -b.close, b.start)
+                   for b in bearish]
+        self.assertEqual(impulse_source(bullish, index, True).end, stamp("17:50"))
+        missing = bearish[:index-2] + bearish[index-1:]
+        self.assertIsNone(impulse_source(missing, index-1, False))
 
     def test_no_tap_invalidation(self):
         state, key = book()
