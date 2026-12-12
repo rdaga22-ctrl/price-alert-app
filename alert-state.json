@@ -1,5 +1,331 @@
 {
-  "checked": 29951355,
+  "checked": 29951399,
   "queued": {},
-  "started": 29918410
+  "started": 29918410,
+  "zone_watches": {
+    "AUD/USD": {
+      "atr": 0.002333568768734038,
+      "checked": 29950440,
+      "next_due": 29951429,
+      "price": 0.65241,
+      "trends": {
+        "4H": "bearish",
+        "Daily": "range"
+      },
+      "zones": {
+        "1H|29939340|False": {
+          "state": "done",
+          "zone": {
+            "bullish": false,
+            "end": 29939340,
+            "high": 0.66283,
+            "impulse_bars": 3,
+            "low": 0.66155,
+            "symbol": "AUD/USD",
+            "timeframe": "1H"
+          }
+        }
+      }
+    },
+    "EUR/GBP": {
+      "atr": 0.0013435313283356625,
+      "checked": 29950440,
+      "next_due": 29951429,
+      "price": 0.83452,
+      "trends": {
+        "4H": "range",
+        "Daily": "range"
+      },
+      "zones": {
+        "1H|29937060|False": {
+          "state": "done",
+          "zone": {
+            "bullish": false,
+            "end": 29937060,
+            "high": 0.83463,
+            "impulse_bars": 8,
+            "low": 0.83426,
+            "symbol": "EUR/GBP",
+            "timeframe": "1H"
+          }
+        },
+        "1H|29943960|True": {
+          "state": "done",
+          "zone": {
+            "bullish": true,
+            "end": 29943960,
+            "high": 0.83355,
+            "impulse_bars": 2,
+            "low": 0.83318,
+            "symbol": "EUR/GBP",
+            "timeframe": "1H"
+          }
+        },
+        "4H|29944200|True": {
+          "state": "done",
+          "zone": {
+            "bullish": true,
+            "end": 29944200,
+            "high": 0.83658,
+            "impulse_bars": 6,
+            "low": 0.8333,
+            "symbol": "EUR/GBP",
+            "timeframe": "4H"
+          }
+        }
+      }
+    },
+    "EUR/USD": {
+      "atr": 0.0030606929932559704,
+      "checked": 29950440,
+      "next_due": 29951429,
+      "price": 1.07839,
+      "trends": {
+        "4H": "bearish",
+        "Daily": "bearish"
+      },
+      "zones": {
+        "1H|29910000|False": {
+          "state": "armed",
+          "zone": {
+            "bullish": false,
+            "end": 29910000,
+            "high": 1.10683,
+            "impulse_bars": 13,
+            "low": 1.10542,
+            "symbol": "EUR/USD",
+            "timeframe": "1H"
+          }
+        },
+        "1H|29913360|False": {
+          "state": "armed",
+          "zone": {
+            "bullish": false,
+            "end": 29913360,
+            "high": 1.10683,
+            "impulse_bars": 21,
+            "low": 1.10542,
+            "symbol": "EUR/USD",
+            "timeframe": "1H"
+          }
+        },
+        "1H|29914260|False": {
+          "state": "done",
+          "zone": {
+            "bullish": false,
+            "end": 29914260,
+            "high": 1.10153,
+            "impulse_bars": 6,
+            "low": 1.1008,
+            "symbol": "EUR/USD",
+            "timeframe": "1H"
+          }
+        },
+        "1H|29937180|False": {
+          "state": "done",
+          "zone": {
+            "bullish": false,
+            "end": 29937180,
+            "high": 1.08706,
+            "impulse_bars": 5,
+            "low": 1.08541,
+            "symbol": "EUR/USD",
+            "timeframe": "1H"
+          }
+        },
+        "1H|29937780|False": {
+          "state": "done",
+          "zone": {
+            "bullish": false,
+            "end": 29937780,
+            "high": 1.08441,
+            "impulse_bars": 3,
+            "low": 1.08367,
+            "symbol": "EUR/USD",
+            "timeframe": "1H"
+          }
+        },
+        "1H|29938500|False": {
+          "state": "done",
+          "zone": {
+            "bullish": false,
+            "end": 29938500,
+            "high": 1.08327,
+            "impulse_bars": 5,
+            "low": 1.08117,
+            "symbol": "EUR/USD",
+            "timeframe": "1H"
+          }
+        },
+        "4H|29935800|False": {
+          "state": "done",
+          "zone": {
+            "bullish": false,
+            "end": 29935800,
+            "high": 1.09193,
+            "impulse_bars": 2,
+            "low": 1.08861,
+            "symbol": "EUR/USD",
+            "timeframe": "4H"
+          }
+        },
+        "4H|29937240|False": {
+          "state": "done",
+          "zone": {
+            "bullish": false,
+            "end": 29937240,
+            "high": 1.09193,
+            "impulse_bars": 8,
+            "low": 1.08861,
+            "symbol": "EUR/USD",
+            "timeframe": "4H"
+          }
+        },
+        "Daily|29949000|False": {
+          "state": "done",
+          "zone": {
+            "bullish": false,
+            "end": 29949000,
+            "high": 1.08956,
+            "impulse_bars": 1,
+            "low": 1.08147,
+            "symbol": "EUR/USD",
+            "timeframe": "Daily"
+          }
+        }
+      }
+    },
+    "GBP/USD": {
+      "atr": 0.003322781953425629,
+      "checked": 29950440,
+      "next_due": 29951429,
+      "price": 1.2922,
+      "trends": {
+        "4H": "bearish",
+        "Daily": "bearish"
+      },
+      "zones": {
+        "1H|29937720|False": {
+          "state": "done",
+          "zone": {
+            "bullish": false,
+            "end": 29937720,
+            "high": 1.30186,
+            "impulse_bars": 2,
+            "low": 1.30115,
+            "symbol": "GBP/USD",
+            "timeframe": "1H"
+          }
+        },
+        "4H|29936280|False": {
+          "state": "done",
+          "zone": {
+            "bullish": false,
+            "end": 29936280,
+            "high": 1.30839,
+            "impulse_bars": 4,
+            "low": 1.30461,
+            "symbol": "GBP/USD",
+            "timeframe": "4H"
+          }
+        },
+        "4H|29937720|False": {
+          "state": "done",
+          "zone": {
+            "bullish": false,
+            "end": 29937720,
+            "high": 1.30839,
+            "impulse_bars": 10,
+            "low": 1.30461,
+            "symbol": "GBP/USD",
+            "timeframe": "4H"
+          }
+        },
+        "4H|29939400|False": {
+          "state": "done",
+          "zone": {
+            "bullish": false,
+            "end": 29939400,
+            "high": 1.30839,
+            "impulse_bars": 17,
+            "low": 1.30461,
+            "symbol": "GBP/USD",
+            "timeframe": "4H"
+          }
+        },
+        "Daily|29949000|False": {
+          "state": "done",
+          "zone": {
+            "bullish": false,
+            "end": 29949000,
+            "high": 1.30628,
+            "impulse_bars": 1,
+            "low": 1.29723,
+            "symbol": "GBP/USD",
+            "timeframe": "Daily"
+          }
+        }
+      }
+    },
+    "USD/JPY": {
+      "atr": 0.31029237186767444,
+      "checked": 29950440,
+      "next_due": 29951429,
+      "price": 161.38838,
+      "trends": {
+        "4H": "bullish",
+        "Daily": "bullish"
+      },
+      "zones": {
+        "1H|29906580|True": {
+          "state": "done",
+          "zone": {
+            "bullish": true,
+            "end": 29906580,
+            "high": 158.87893,
+            "impulse_bars": 6,
+            "low": 158.75763,
+            "symbol": "USD/JPY",
+            "timeframe": "1H"
+          }
+        },
+        "1H|29948520|True": {
+          "state": "done",
+          "zone": {
+            "bullish": true,
+            "end": 29948520,
+            "high": 161.11218,
+            "impulse_bars": 8,
+            "low": 160.8792,
+            "symbol": "USD/JPY",
+            "timeframe": "1H"
+          }
+        },
+        "4H|29906760|True": {
+          "state": "armed",
+          "zone": {
+            "bullish": true,
+            "end": 29906760,
+            "high": 158.29574,
+            "impulse_bars": 13,
+            "low": 157.88698,
+            "symbol": "USD/JPY",
+            "timeframe": "4H"
+          }
+        },
+        "Daily|29949000|True": {
+          "state": "armed",
+          "zone": {
+            "bullish": true,
+            "end": 29949000,
+            "high": 160.98038,
+            "impulse_bars": 3,
+            "low": 160.23191,
+            "symbol": "USD/JPY",
+            "timeframe": "Daily"
+          }
+        }
+      }
+    }
+  }
 }
