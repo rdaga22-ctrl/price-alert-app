@@ -13,7 +13,25 @@ def ist_time(minute):
     return datetime.fromtimestamp(minute * 60, UTC).astimezone(INDIA).strftime("%d %b %Y, %H:%M IST")
 
 
+def zone_text(event):
+    symbol, frame, _, _, kind = event["id"]
+    low, high = event["zone"]
+    lines = [f"{symbol} • {frame}", f"Zone {low:g}–{high:g}"]
+    if kind == "zone_arrival":
+        lines.append(f"Arrived {ist_time(event['end'])}")
+    else:
+        block_low, block_high = event["block"]
+        lines.extend([
+            f"5m BOS {ist_time(event['bos'])} • swing {event['swing']:g}",
+            f"5m block {block_low:g}–{block_high:g}",
+            f"Tap {ist_time(event['end'])} • {event['tap_price']:g}",
+        ])
+    return "\n".join(lines)
+
+
 def alert_text(event):
+    if event["id"][-1] in ("zone_arrival", "zone_tap"):
+        return zone_text(event)
     if event["id"][-1] == "part7":
         from part7 import message
         return message(event, ist_time)

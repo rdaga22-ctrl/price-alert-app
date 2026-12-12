@@ -9,8 +9,10 @@ from candles import closed_candles, combine, NEW_YORK
 from smc_alert import Candle, replay_lifecycle
 from structure import scan_structure
 
-SYMBOLS = ("EUR/USD", "USD/JPY", "AUD/USD", "GBP/USD",
-           "EUR/GBP", "XAU/USD")
+# FX pairs the zone ladder watches (run_alerts.refresh_zone_book). Every
+# symbol, these included, still runs the lifecycle scan below.
+ZONE_RETURN_PAIRS = ("EUR/USD", "USD/JPY", "AUD/USD", "GBP/USD", "EUR/GBP")
+SYMBOLS = (*ZONE_RETURN_PAIRS, "XAU/USD")
 
 
 def fetch(key, interval, count, symbols=SYMBOLS):
@@ -30,7 +32,7 @@ def fetch(key, interval, count, symbols=SYMBOLS):
 
     candles = {}
     for symbol in symbols:
-        result = data.get(symbol, {})
+        result = data.get(symbol, data if len(symbols) == 1 else {})
         if result.get("status") != "ok" or not result.get("values"):
             code = result.get("code", data.get("code"))
             detail = f" (code {code})" if isinstance(code, int) else ""
@@ -94,6 +96,27 @@ def part7_scan(symbol, hourly, five_minute, now):
         "5m": as_bars(five, 5),
     }
     return evaluate(symbol, frames)
+
+
+def refresh_zone_book(symbol, hourly, five_minute, now, state, cutoff):
+    from zone_watch import atr14, remember, sync_parent_closes
+
+    hours = closed_candles(hourly, 60, now)
+    bars = {
+        "Daily": as_bars(combine(hours, 60, 1440, now), 1440),
+        "4H": as_bars(combine(hours, 60, 240, now), 240),
+        "1H": as_bars(hours, 60),
+    }
+    five = as_bars(closed_candles(five_minute, 5, now), 5)
+    results = {frame: scan_structure(symbol, frame, candles) for frame, candles in bars.items()}
+    daily, four = results["Daily"][0], results["4H"][0]
+    minute = int(now.timestamp()) // 60
+    state["trends"] = {"Daily": trend_at(daily, minute), "4H": trend_at(four, minute)}
+    state["atr"] = atr14(bars["4H"])
+    candidates = [zone for _, zones in results.values() for zone in zones if qualifies(zone, daily, four)]
+    remember(state["zones"], candidates, bars, five, cutoff)
+    sync_parent_closes(state, bars)
+    return five
 
 
 def scan(symbol, hourly, five_minute, now, alert_events=None, context_after=None):
