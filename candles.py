@@ -9,7 +9,12 @@ def closed_candles(values, minutes, now):
     candles = {}
     for row in values:
         start = datetime.fromisoformat(row["datetime"]).replace(tzinfo=UTC)
-        if start + period <= now:
+        local = start.astimezone(NEW_YORK)
+        weekday = local.weekday()
+        weekend = (weekday == 4 and local.hour >= 17
+                   or weekday == 5
+                   or weekday == 6 and local.hour < 17)
+        if not weekend and start + period <= now:
             candles[start] = tuple(
                 float(row[field]) for field in ("open", "high", "low", "close")
             )

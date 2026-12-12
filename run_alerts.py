@@ -73,7 +73,7 @@ def prepare_batch(experimental):
 
     queued = {
         event_id: stamp for event_id, stamp in state["queued"].items()
-        if stamp > cutoff
+        if stamp > cutoff or json.loads(event_id)[-1] == "return"
     }
     pending = []
     for event in sorted(events, key=lambda item: item.get("end", item["id"][2])):

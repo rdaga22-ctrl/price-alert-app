@@ -39,40 +39,52 @@ def invalidated(candle, bullish, low, high):
     return candle.close < low if bullish else candle.close > high
 
 
+def impulse_origin(candles, index, bullish):
+    """Find the first pre-impulse candle with an observable failed comparison."""
+    while index > 0:
+        candle, previous = candles[index], candles[index - 1]
+        in_run = candle.close > previous.low if bullish else candle.close < previous.high
+        if not in_run:
+            return index
+        index -= 1
+    return None
+
+
 def replay(setup, higher, lower):
+    return replay_lifecycle(setup, higher, lower)[0]
+
+
+def replay_lifecycle(setup, higher, lower):
     """Read completed candles from oldest to newest."""
     minutes = LOWER_MINUTES[setup.timeframe]
     key = (setup.symbol, setup.timeframe, setup.end, setup.bullish)
     events = [{"id": (*key, "bos"), "zone": (setup.low, setup.high)}]
 
-    inside = False
     armed_at = None
-    first_parent_touch = None
-    later_bars = (bar for bar in higher if bar.end > setup.end)
-    for count, candle in enumerate(later_bars, 1):
+    closed_at = None
+    for count, candle in enumerate((bar for bar in higher if bar.end > setup.end), 1):
         if invalidated(candle, setup.bullish, setup.low, setup.high):
+            closed_at = candle.end
             break
-        touching = overlaps(candle, setup.low, setup.high)
-        if touching and first_parent_touch is None:
-            first_parent_touch = candle.end
-        if touching and not inside and count > setup.impulse_bars:
-            armed_at = candle.end
+        if overlaps(candle, setup.low, setup.high):
+            if armed_at is None:
+                if count <= setup.impulse_bars:
+                    closed_at = candle.end
+                    break
+                armed_at = candle.end
+        elif armed_at is not None:
+            closed_at = candle.end
             break
-        inside = touching
     if armed_at is None:
-        return events
+        return events, closed_at
 
-    parent_bars = iter(bar for bar in higher if bar.end > armed_at)
-    parent = next(parent_bars, None)
     pivot = None
     block = None
     for index, candle in enumerate(lower):
         if candle.end <= armed_at:
             continue
-        while parent is not None and parent.end <= candle.end:
-            if invalidated(parent, setup.bullish, setup.low, setup.high):
-                return events
-            parent = next(parent_bars, None)
+        if closed_at is not None and candle.end >= closed_at:
+            break
 
         if block is not None:
             if invalidated(candle, setup.bullish, block.low, block.high):
@@ -84,11 +96,11 @@ def replay(setup, higher, lower):
                     "zone": (block.low, block.high),
                     "main_zone": (setup.low, setup.high),
                     "parent_touch": armed_at,
-                    "first_parent_touch": first_parent_touch,
+                    "first_parent_touch": armed_at,
                     "watch_price": block.high if setup.bullish else block.low,
                     "end": candle.end,
                 })
-                return events
+                return events, candle.end
 
         if index < 4:
             continue
@@ -114,13 +126,9 @@ def replay(setup, higher, lower):
         if not crossed:
             continue
 
-        for candidate in reversed(lower[pivot_index + 1:index]):
-            opposite = (
-                candidate.close < candidate.open if setup.bullish
-                else candidate.close > candidate.open
-            )
-            if opposite:
-                if candidate.end > armed_at and setup.low <= candidate.low <= candidate.high <= setup.high:
-                    block = candidate
-                break
-    return events
+        origin = impulse_origin(lower, index, setup.bullish)
+        if origin is not None and origin < index:
+            candidate = lower[origin]
+            if candidate.end > armed_at and setup.low <= candidate.low <= candidate.high <= setup.high:
+                block = candidate
+    return events, closed_at
