@@ -62,8 +62,8 @@ class AlertDefects(unittest.TestCase):
         self.assertEqual(closed, 480)
 
     def test_higher_zone_blocks_only_while_live_and_same_direction(self):
-        parent = Break("GBP/USD", "4H", 10, False, 10, 12, 1)
-        child = Break("GBP/USD", "1H", 20, False, 8, 10, 1)
+        parent = Break("XAU/USD", "4H", 10, False, 10, 12, 1)
+        child = Break("XAU/USD", "1H", 20, False, 8, 10, 1)
         def structure(_, frame, bars):
             return {"Daily": ([(0, "bearish")], []), "4H": ([(0, "bearish")], [parent]),
                     "1H": ([], [child])}[frame]
@@ -77,8 +77,25 @@ class AlertDefects(unittest.TestCase):
             found = []
             with patch("scan_market.scan_structure", side_effect=structure), patch(
                     "scan_market.replay_lifecycle", side_effect=events):
-                scan("GBP/USD", [], [], time("2026-12-12T06:06"), found)
+                scan("XAU/USD", [], [], time("2026-12-12T06:06"), found)
             self.assertEqual([e["id"][1] for e in found if e["id"][-1] == "return"], expected)
+
+    def test_ladder_pairs_drop_old_zone_returns(self):
+        def structure(symbol, frame, bars):
+            setup = Break(symbol, "4H", 240, False, 10, 12, 1)
+            return {"Daily": ([(0, "bearish")], []),
+                    "4H": ([(0, "bearish")], [setup]),
+                    "1H": ([], [])}[frame]
+        def events(setup, *_):
+            identity = (setup.symbol, setup.timeframe, setup.end, setup.bullish)
+            return ([{"id": (*identity, "bos")},
+                     {"id": (*identity, "return"), "end": 300}], 300)
+        for symbol, expected in (("EUR/USD", ["bos"]), ("XAU/USD", ["bos", "return"])):
+            found = []
+            with patch("scan_market.scan_structure", side_effect=structure), patch(
+                    "scan_market.replay_lifecycle", side_effect=events):
+                scan(symbol, [], [], time("2026-12-12T06:06"), found)
+            self.assertEqual([event["id"][-1] for event in found], expected)
 
     def test_impulse_stop_is_strict_and_counts_entire_run(self):
         before = candle(1, 10, 12, 11)

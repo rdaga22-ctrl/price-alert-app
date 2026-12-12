@@ -10,7 +10,8 @@ from smc_alert import Candle, replay_lifecycle
 from structure import scan_structure
 
 # FX pairs the zone ladder watches (run_alerts.refresh_zone_book). Every
-# symbol, these included, still runs the lifecycle scan below.
+# symbol, these included, still runs the lifecycle scan below, but for these
+# pairs only the BOS event is alerted: the ladder covers the zone return.
 ZONE_RETURN_PAIRS = ("EUR/USD", "USD/JPY", "AUD/USD", "GBP/USD", "EUR/GBP")
 SYMBOLS = (*ZONE_RETURN_PAIRS, "XAU/USD")
 
@@ -145,6 +146,8 @@ def scan(symbol, hourly, five_minute, now, alert_events=None, context_after=None
                 tapped = replayed[-1]["id"][-1] == "return"
                 higher_zones.append((bos, closed_at, tapped))
             for event in replayed:
+                if event["id"][0] in ZONE_RETURN_PAIRS and event["id"][-1] == "return":
+                    continue
                 if frame == "1H" and event["id"][-1] == "return":
                     end = event["end"]
                     if any(parent.bullish == bos.bullish and parent.end < end
