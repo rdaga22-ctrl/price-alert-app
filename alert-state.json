@@ -1,13 +1,13 @@
 {
-  "checked": 29953529,
+  "checked": 29953595,
   "queued": {},
   "started": 29918410,
   "zone_watches": {
     "AUD/USD": {
-      "atr": 0.002333568771733571,
-      "checked": 29953590,
-      "next_due": 29953623,
-      "price": 0.65155,
+      "atr": 0.0023697424308954554,
+      "checked": 29953595,
+      "next_due": 29953625,
+      "price": 0.6519,
       "trends": {
         "4H": "bearish",
         "Daily": "range"
@@ -28,12 +28,12 @@
       }
     },
     "EUR/GBP": {
-      "atr": 0.0013435312800458821,
-      "checked": 29953590,
-      "next_due": 29953623,
-      "price": 0.83503,
+      "atr": 0.0013218504743283221,
+      "checked": 29953595,
+      "next_due": 29953625,
+      "price": 0.83501,
       "trends": {
-        "4H": "range",
+        "4H": "bullish",
         "Daily": "range"
       },
       "zones": {
@@ -76,12 +76,12 @@
       }
     },
     "EUR/USD": {
-      "atr": 0.003060692962476978,
-      "checked": 29953590,
-      "next_due": 29953623,
-      "price": 1.07815,
+      "atr": 0.002964929179442904,
+      "checked": 29953595,
+      "next_due": 29953625,
+      "price": 1.07854,
       "trends": {
-        "4H": "bearish",
+        "4H": "range",
         "Daily": "bearish"
       },
       "zones": {
@@ -196,12 +196,12 @@
       }
     },
     "GBP/USD": {
-      "atr": 0.0033227819394007854,
-      "checked": 29953590,
-      "next_due": 29953623,
-      "price": 1.29118,
+      "atr": 0.0032440118008721657,
+      "checked": 29953595,
+      "next_due": 29953625,
+      "price": 1.29167,
       "trends": {
-        "4H": "bearish",
+        "4H": "range",
         "Daily": "bearish"
       },
       "zones": {
@@ -268,10 +268,10 @@
       }
     },
     "USD/JPY": {
-      "atr": 0.31029236737196897,
-      "checked": 29953590,
-      "next_due": 29953603,
-      "price": 161.40537,
+      "atr": 0.3007507697025416,
+      "checked": 29953595,
+      "next_due": 29953605,
+      "price": 161.40524,
       "trends": {
         "4H": "bullish",
         "Daily": "bullish"
