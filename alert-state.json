@@ -5,9 +5,9 @@
   "zone_watches": {
     "AUD/USD": {
       "atr": 0.0023697424308954554,
-      "checked": 29953785,
-      "next_due": 29953815,
-      "price": 0.65153,
+      "checked": 29953820,
+      "next_due": 29953850,
+      "price": 0.65136,
       "trends": {
         "4H": "bearish",
         "Daily": "range"
@@ -29,9 +29,9 @@
     },
     "EUR/GBP": {
       "atr": 0.0013218504743283221,
-      "checked": 29953785,
-      "next_due": 29953815,
-      "price": 0.83481,
+      "checked": 29953820,
+      "next_due": 29953850,
+      "price": 0.83495,
       "trends": {
         "4H": "bullish",
         "Daily": "range"
@@ -77,9 +77,9 @@
     },
     "EUR/USD": {
       "atr": 0.002964929179442904,
-      "checked": 29953785,
-      "next_due": 29953815,
-      "price": 1.07852,
+      "checked": 29953820,
+      "next_due": 29953850,
+      "price": 1.07791,
       "trends": {
         "4H": "range",
         "Daily": "bearish"
@@ -197,9 +197,9 @@
     },
     "GBP/USD": {
       "atr": 0.0032440118008721657,
-      "checked": 29953785,
-      "next_due": 29953815,
-      "price": 1.29203,
+      "checked": 29953820,
+      "next_due": 29953850,
+      "price": 1.29101,
       "trends": {
         "4H": "range",
         "Daily": "bearish"
@@ -269,9 +269,9 @@
     },
     "USD/JPY": {
       "atr": 0.3007507697025416,
-      "checked": 29953785,
-      "next_due": 29953800,
-      "price": 161.50551,
+      "checked": 29953820,
+      "next_due": 29953850,
+      "price": 161.57324,
       "trends": {
         "4H": "bullish",
         "Daily": "bullish"
