@@ -1,13 +1,13 @@
 {
-  "checked": 29956186,
+  "checked": 29956214,
   "queued": {},
   "started": 29918410,
   "zone_watches": {
     "AUD/USD": {
-      "atr": 0.0022116006391144647,
-      "checked": 29956185,
-      "next_due": 29956216,
-      "price": 0.64363,
+      "atr": 0.0021450577363205784,
+      "checked": 29956210,
+      "next_due": 29956244,
+      "price": 0.64389,
       "trends": {
         "4H": "range",
         "Daily": "range"
@@ -28,13 +28,13 @@
       }
     },
     "EUR/GBP": {
-      "atr": 0.0012693062915534097,
-      "checked": 29956185,
-      "next_due": 29956216,
-      "price": 0.8381,
+      "atr": 0.0012357844135853105,
+      "checked": 29956210,
+      "next_due": 29956244,
+      "price": 0.83839,
       "trends": {
         "4H": "bullish",
-        "Daily": "range"
+        "Daily": "bearish"
       },
       "zones": {
         "1H|29937060|False": {
@@ -100,10 +100,10 @@
       }
     },
     "EUR/USD": {
-      "atr": 0.002494147389157612,
-      "checked": 29956185,
-      "next_due": 29956201,
-      "price": 1.07642,
+      "atr": 0.0024452797185035035,
+      "checked": 29956210,
+      "next_due": 29956229,
+      "price": 1.07722,
       "trends": {
         "4H": "bearish",
         "Daily": "bearish"
@@ -253,12 +253,12 @@
       }
     },
     "GBP/USD": {
-      "atr": 0.0030137021503449735,
-      "checked": 29956185,
-      "next_due": 29956216,
-      "price": 1.28444,
+      "atr": 0.0029491519967489084,
+      "checked": 29956210,
+      "next_due": 29956244,
+      "price": 1.2849,
       "trends": {
-        "4H": "range",
+        "4H": "bearish",
         "Daily": "bearish"
       },
       "zones": {
@@ -325,10 +325,10 @@
       }
     },
     "USD/JPY": {
-      "atr": 0.2745469659054682,
-      "checked": 29956185,
-      "next_due": 29956201,
-      "price": 161.80031,
+      "atr": 0.2666807540550781,
+      "checked": 29956210,
+      "next_due": 29956229,
+      "price": 161.78823,
       "trends": {
         "4H": "bullish",
         "Daily": "bullish"
