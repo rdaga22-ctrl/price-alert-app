@@ -1,13 +1,15 @@
 {
-  "checked": 29955605,
-  "queued": {},
+  "checked": 29955691,
+  "queued": {
+    "[\"USD/JPY\",\"1H\",29955660,true,\"bos\"]": 29955660
+  },
   "started": 29918410,
   "zone_watches": {
     "AUD/USD": {
-      "atr": 0.0023057616738223793,
-      "checked": 29955635,
-      "next_due": 29955665,
-      "price": 0.6443,
+      "atr": 0.002305761687001782,
+      "checked": 29955690,
+      "next_due": 29955721,
+      "price": 0.64452,
       "trends": {
         "4H": "range",
         "Daily": "range"
@@ -28,10 +30,10 @@
       }
     },
     "EUR/GBP": {
-      "atr": 0.0012398463360149116,
-      "checked": 29955635,
-      "next_due": 29955665,
-      "price": 0.837,
+      "atr": 0.0012398463346889345,
+      "checked": 29955690,
+      "next_due": 29955721,
+      "price": 0.83703,
       "trends": {
         "4H": "bullish",
         "Daily": "range"
@@ -88,10 +90,10 @@
       }
     },
     "EUR/USD": {
-      "atr": 0.002369070290609445,
-      "checked": 29955635,
-      "next_due": 29955665,
-      "price": 1.07328,
+      "atr": 0.002369070281488333,
+      "checked": 29955690,
+      "next_due": 29955721,
+      "price": 1.07346,
       "trends": {
         "4H": "bearish",
         "Daily": "bearish"
@@ -220,10 +222,10 @@
       }
     },
     "GBP/USD": {
-      "atr": 0.0029230509304824675,
-      "checked": 29955635,
-      "next_due": 29955665,
-      "price": 1.28235,
+      "atr": 0.0029230509416929965,
+      "checked": 29955690,
+      "next_due": 29955721,
+      "price": 1.28247,
       "trends": {
         "4H": "range",
         "Daily": "bearish"
@@ -292,10 +294,10 @@
       }
     },
     "USD/JPY": {
-      "atr": 0.26298398898827685,
-      "checked": 29955635,
-      "next_due": 29955665,
-      "price": 162.03075,
+      "atr": 0.26298399153368984,
+      "checked": 29955690,
+      "next_due": 29955706,
+      "price": 162.01653,
       "trends": {
         "4H": "bullish",
         "Daily": "bullish"
@@ -345,6 +347,18 @@
             "high": 161.26775,
             "impulse_bars": 21,
             "low": 161.05104,
+            "symbol": "USD/JPY",
+            "timeframe": "1H"
+          }
+        },
+        "1H|29955660|True": {
+          "state": "armed",
+          "zone": {
+            "bullish": true,
+            "end": 29955660,
+            "high": 161.85172,
+            "impulse_bars": 10,
+            "low": 161.74083,
             "symbol": "USD/JPY",
             "timeframe": "1H"
           }
