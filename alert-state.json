@@ -1,13 +1,15 @@
 {
-  "checked": 29955017,
-  "queued": {},
+  "checked": 29955095,
+  "queued": {
+    "[\"EUR/USD\",\"1H\",29955060,false,\"bos\"]": 29955060
+  },
   "started": 29918410,
   "zone_watches": {
     "AUD/USD": {
       "atr": 0.0023433685671199215,
-      "checked": 29955015,
-      "next_due": 29955047,
-      "price": 0.64441,
+      "checked": 29955095,
+      "next_due": 29955125,
+      "price": 0.64459,
       "trends": {
         "4H": "range",
         "Daily": "range"
@@ -29,9 +31,9 @@
     },
     "EUR/GBP": {
       "atr": 0.0012179875207478919,
-      "checked": 29955015,
-      "next_due": 29955047,
-      "price": 0.8363,
+      "checked": 29955095,
+      "next_due": 29955125,
+      "price": 0.83624,
       "trends": {
         "4H": "bullish",
         "Daily": "range"
@@ -77,9 +79,9 @@
     },
     "EUR/USD": {
       "atr": 0.002482472084491754,
-      "checked": 29955015,
-      "next_due": 29955047,
-      "price": 1.0739,
+      "checked": 29955095,
+      "next_due": 29955125,
+      "price": 1.07414,
       "trends": {
         "4H": "bearish",
         "Daily": "bearish"
@@ -157,6 +159,18 @@
             "timeframe": "1H"
           }
         },
+        "1H|29955060|False": {
+          "state": "armed",
+          "zone": {
+            "bullish": false,
+            "end": 29955060,
+            "high": 1.07903,
+            "impulse_bars": 22,
+            "low": 1.07847,
+            "symbol": "EUR/USD",
+            "timeframe": "1H"
+          }
+        },
         "4H|29935800|False": {
           "state": "done",
           "zone": {
@@ -197,9 +211,9 @@
     },
     "GBP/USD": {
       "atr": 0.003024307590506402,
-      "checked": 29955015,
-      "next_due": 29955047,
-      "price": 1.28417,
+      "checked": 29955095,
+      "next_due": 29955125,
+      "price": 1.28452,
       "trends": {
         "4H": "range",
         "Daily": "bearish"
@@ -269,9 +283,9 @@
     },
     "USD/JPY": {
       "atr": 0.2780977651194229,
-      "checked": 29955015,
-      "next_due": 29955032,
-      "price": 161.81305,
+      "checked": 29955095,
+      "next_due": 29955110,
+      "price": 161.76402,
       "trends": {
         "4H": "bullish",
         "Daily": "bullish"
