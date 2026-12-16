@@ -266,9 +266,9 @@
     },
     "GBP/USD": {
       "atr": 0.0033083951741689995,
-      "checked": 29957650,
-      "next_due": 29957664,
-      "price": 1.27516,
+      "checked": 29957670,
+      "next_due": 29957675,
+      "price": 1.27561,
       "trends": {
         "4H": "bearish",
         "Daily": "bearish"
@@ -362,9 +362,9 @@
     },
     "USD/JPY": {
       "atr": 0.2586403085155197,
-      "checked": 29957650,
-      "next_due": 29957659,
-      "price": 162.13602,
+      "checked": 29957670,
+      "next_due": 29957675,
+      "price": 162.15456,
       "trends": {
         "4H": "bullish",
         "Daily": "bullish"
