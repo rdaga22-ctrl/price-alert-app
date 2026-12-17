@@ -371,9 +371,9 @@
     },
     "USD/JPY": {
       "atr": 0.3056414256347564,
-      "checked": 29958965,
-      "next_due": 29958973,
-      "price": 161.47005,
+      "checked": 29958975,
+      "next_due": 29958980,
+      "price": 161.50298,
       "trends": {
         "4H": "bullish",
         "Daily": "bullish"
