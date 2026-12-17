@@ -266,9 +266,9 @@
     },
     "GBP/USD": {
       "atr": 0.0032235098251625406,
-      "checked": 29958040,
-      "next_due": 29958046,
-      "price": 1.27663,
+      "checked": 29958065,
+      "next_due": 29958095,
+      "price": 1.27698,
       "trends": {
         "4H": "bearish",
         "Daily": "bearish"
@@ -294,7 +294,7 @@
           ],
           "block_time": 29958025,
           "bos": 29958040,
-          "state": "block",
+          "state": "done",
           "swing": 1.27668,
           "swing_time": 29957985,
           "zone": {
@@ -371,9 +371,9 @@
     },
     "USD/JPY": {
       "atr": 0.2571588595681126,
-      "checked": 29958040,
-      "next_due": 29958046,
-      "price": 162.16516,
+      "checked": 29958065,
+      "next_due": 29958070,
+      "price": 162.08451,
       "trends": {
         "4H": "bullish",
         "Daily": "bullish"
