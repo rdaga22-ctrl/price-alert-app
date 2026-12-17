@@ -371,9 +371,9 @@
     },
     "USD/JPY": {
       "atr": 0.24938845682894026,
-      "checked": 29958590,
-      "next_due": 29958598,
-      "price": 161.28437,
+      "checked": 29958610,
+      "next_due": 29958615,
+      "price": 161.38353,
       "trends": {
         "4H": "bullish",
         "Daily": "bullish"
@@ -454,7 +454,15 @@
         },
         "4H|29954040|True": {
           "arrival": 29958535,
-          "state": "watch",
+          "block": [
+            161.26439,
+            161.29714
+          ],
+          "block_time": 29958600,
+          "bos": 29958610,
+          "state": "block",
+          "swing": 161.36319,
+          "swing_time": 29958575,
           "zone": {
             "bullish": true,
             "end": 29954040,
