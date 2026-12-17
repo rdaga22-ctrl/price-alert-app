@@ -5,9 +5,9 @@
   "zone_watches": {
     "AUD/USD": {
       "atr": 0.0021444020094713444,
-      "checked": 29958525,
-      "next_due": 29958555,
-      "price": 0.64268,
+      "checked": 29958555,
+      "next_due": 29958587,
+      "price": 0.64378,
       "trends": {
         "4H": "range",
         "Daily": "range"
@@ -29,9 +29,9 @@
     },
     "EUR/GBP": {
       "atr": 0.0013519739716490778,
-      "checked": 29958525,
-      "next_due": 29958555,
-      "price": 0.83981,
+      "checked": 29958555,
+      "next_due": 29958587,
+      "price": 0.83846,
       "trends": {
         "4H": "bullish",
         "Daily": "bearish"
@@ -101,9 +101,9 @@
     },
     "EUR/USD": {
       "atr": 0.0024267443056992977,
-      "checked": 29958525,
-      "next_due": 29958555,
-      "price": 1.07047,
+      "checked": 29958555,
+      "next_due": 29958587,
+      "price": 1.07115,
       "trends": {
         "4H": "bearish",
         "Daily": "bearish"
@@ -266,9 +266,9 @@
     },
     "GBP/USD": {
       "atr": 0.003119607984419817,
-      "checked": 29958525,
-      "next_due": 29958555,
-      "price": 1.27469,
+      "checked": 29958555,
+      "next_due": 29958587,
+      "price": 1.27755,
       "trends": {
         "4H": "bearish",
         "Daily": "bearish"
@@ -371,9 +371,9 @@
     },
     "USD/JPY": {
       "atr": 0.24938846072007897,
-      "checked": 29958525,
-      "next_due": 29958540,
-      "price": 161.73776,
+      "checked": 29958555,
+      "next_due": 29958562,
+      "price": 161.22383,
       "trends": {
         "4H": "bullish",
         "Daily": "bullish"
@@ -404,7 +404,7 @@
           }
         },
         "1H|29953380|True": {
-          "state": "armed",
+          "state": "done",
           "zone": {
             "bullish": true,
             "end": 29953380,
@@ -416,7 +416,7 @@
           }
         },
         "1H|29953800|True": {
-          "state": "armed",
+          "state": "done",
           "zone": {
             "bullish": true,
             "end": 29953800,
@@ -453,7 +453,8 @@
           }
         },
         "4H|29954040|True": {
-          "state": "armed",
+          "arrival": 29958535,
+          "state": "watch",
           "zone": {
             "bullish": true,
             "end": 29954040,
