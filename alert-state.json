@@ -266,9 +266,9 @@
     },
     "GBP/USD": {
       "atr": 0.003664937599591564,
-      "checked": 29959295,
-      "next_due": 29959306,
-      "price": 1.28012,
+      "checked": 29959305,
+      "next_due": 29959319,
+      "price": 1.28001,
       "trends": {
         "4H": "bearish",
         "Daily": "bearish"
