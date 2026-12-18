@@ -1,13 +1,13 @@
 {
-  "checked": 29959483,
+  "checked": 29959518,
   "queued": {},
   "started": 29918410,
   "zone_watches": {
     "AUD/USD": {
-      "atr": 0.002147408751332502,
-      "checked": 29959480,
-      "next_due": 29959513,
-      "price": 0.64659,
+      "atr": 0.002147408751533406,
+      "checked": 29959515,
+      "next_due": 29959548,
+      "price": 0.64673,
       "trends": {
         "4H": "range",
         "Daily": "range"
@@ -28,10 +28,10 @@
       }
     },
     "EUR/GBP": {
-      "atr": 0.0017687114658051259,
-      "checked": 29959480,
-      "next_due": 29959513,
-      "price": 0.83871,
+      "atr": 0.0017687114559004826,
+      "checked": 29959515,
+      "next_due": 29959548,
+      "price": 0.83864,
       "trends": {
         "4H": "range",
         "Daily": "bearish"
@@ -100,10 +100,10 @@
       }
     },
     "EUR/USD": {
-      "atr": 0.002440348426305426,
-      "checked": 29959480,
-      "next_due": 29959513,
-      "price": 1.07279,
+      "atr": 0.0024403484381588536,
+      "checked": 29959515,
+      "next_due": 29959548,
+      "price": 1.07299,
       "trends": {
         "4H": "bearish",
         "Daily": "bearish"
@@ -265,10 +265,10 @@
       }
     },
     "GBP/USD": {
-      "atr": 0.003705299199620735,
-      "checked": 29959480,
-      "next_due": 29959498,
-      "price": 1.27909,
+      "atr": 0.003705299164803804,
+      "checked": 29959515,
+      "next_due": 29959533,
+      "price": 1.2795,
       "trends": {
         "4H": "bearish",
         "Daily": "bearish"
@@ -370,10 +370,10 @@
       }
     },
     "USD/JPY": {
-      "atr": 0.3047014900796596,
-      "checked": 29959480,
-      "next_due": 29959493,
-      "price": 161.06463,
+      "atr": 0.30470149386325357,
+      "checked": 29959515,
+      "next_due": 29959523,
+      "price": 161.05336,
       "trends": {
         "4H": "range",
         "Daily": "bullish"
@@ -495,7 +495,8 @@
           }
         },
         "Daily|29949000|True": {
-          "state": "armed",
+          "arrival": 29959515,
+          "state": "watch",
           "zone": {
             "bullish": true,
             "end": 29949000,
