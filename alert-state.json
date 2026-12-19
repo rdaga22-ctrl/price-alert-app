@@ -102,7 +102,7 @@
     "EUR/USD": {
       "atr": 0.0025212631634558727,
       "checked": 29960520,
-      "next_due": 29961615,
+      "next_due": 29961625,
       "price": 1.06669,
       "trends": {
         "4H": "bearish",
