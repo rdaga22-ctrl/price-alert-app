@@ -1,13 +1,13 @@
 {
-  "checked": 29964288,
+  "checked": 29964483,
   "queued": {},
   "started": 29918410,
   "zone_watches": {
     "AUD/USD": {
-      "atr": 0.0018791088879135354,
-      "checked": 29964345,
-      "next_due": 29964378,
-      "price": 0.6482,
+      "atr": 0.0018306011102054243,
+      "checked": 29964480,
+      "next_due": 29964513,
+      "price": 0.64909,
       "trends": {
         "4H": "range",
         "Daily": "bearish"
@@ -28,10 +28,10 @@
       }
     },
     "EUR/GBP": {
-      "atr": 0.0016389547154854864,
-      "checked": 29964345,
-      "next_due": 29964378,
-      "price": 0.83712,
+      "atr": 0.001591886521522236,
+      "checked": 29964480,
+      "next_due": 29964513,
+      "price": 0.83819,
       "trends": {
         "4H": "range",
         "Daily": "bearish"
@@ -100,10 +100,10 @@
       }
     },
     "EUR/USD": {
-      "atr": 0.00245820162845746,
-      "checked": 29964345,
-      "next_due": 29964378,
-      "price": 1.0702,
+      "atr": 0.002444758654996212,
+      "checked": 29964480,
+      "next_due": 29964513,
+      "price": 1.07091,
       "trends": {
         "4H": "range",
         "Daily": "bearish"
@@ -206,7 +206,7 @@
           }
         },
         "1H|29959980|False": {
-          "state": "armed",
+          "state": "done",
           "zone": {
             "bullish": false,
             "end": 29959980,
@@ -298,10 +298,10 @@
       }
     },
     "GBP/USD": {
-      "atr": 0.003295420346107234,
-      "checked": 29964345,
-      "next_due": 29964378,
-      "price": 1.27847,
+      "atr": 0.003230747464242424,
+      "checked": 29964480,
+      "next_due": 29964513,
+      "price": 1.27772,
       "trends": {
         "4H": "range",
         "Daily": "bearish"
@@ -403,10 +403,10 @@
       }
     },
     "USD/JPY": {
-      "atr": 0.33222952660052557,
-      "checked": 29964345,
-      "next_due": 29964378,
-      "price": 161.67722,
+      "atr": 0.3275824175576304,
+      "checked": 29964480,
+      "next_due": 29964513,
+      "price": 161.71688,
       "trends": {
         "4H": "range",
         "Daily": "bullish"
