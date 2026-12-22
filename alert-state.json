@@ -1,16 +1,13 @@
 {
-  "checked": 29965529,
-  "queued": {
-    "[\"GBP/USD\",\"1H\",29965380,false,\"bos\"]": 29965380,
-    "[\"XAU/USD\",\"1H\",29965260,false,\"bos\"]": 29965260
-  },
+  "checked": 29965634,
+  "queued": {},
   "started": 29918410,
   "zone_watches": {
     "AUD/USD": {
-      "atr": 0.0016143942397617796,
-      "checked": 29965525,
-      "next_due": 29965559,
-      "price": 0.65013,
+      "atr": 0.001682651801806553,
+      "checked": 29965630,
+      "next_due": 29965664,
+      "price": 0.64999,
       "trends": {
         "4H": "range",
         "Daily": "bearish"
@@ -31,10 +28,10 @@
       }
     },
     "EUR/GBP": {
-      "atr": 0.0014568950719406318,
-      "checked": 29965525,
-      "next_due": 29965559,
-      "price": 0.83845,
+      "atr": 0.0014614025513365904,
+      "checked": 29965630,
+      "next_due": 29965664,
+      "price": 0.83689,
       "trends": {
         "4H": "range",
         "Daily": "range"
@@ -103,10 +100,10 @@
       }
     },
     "EUR/USD": {
-      "atr": 0.0022294970901860895,
-      "checked": 29965525,
-      "next_due": 29965559,
-      "price": 1.07112,
+      "atr": 0.0023781044416519618,
+      "checked": 29965630,
+      "next_due": 29965664,
+      "price": 1.06983,
       "trends": {
         "4H": "range",
         "Daily": "bearish"
@@ -301,10 +298,10 @@
       }
     },
     "GBP/USD": {
-      "atr": 0.0029458961540898662,
-      "checked": 29965525,
-      "next_due": 29965559,
-      "price": 1.27762,
+      "atr": 0.0030433321694623328,
+      "checked": 29965630,
+      "next_due": 29965664,
+      "price": 1.2784,
       "trends": {
         "4H": "bearish",
         "Daily": "bearish"
@@ -444,12 +441,12 @@
       }
     },
     "USD/JPY": {
-      "atr": 0.2920080495076552,
-      "checked": 29965525,
-      "next_due": 29965559,
-      "price": 161.51315,
+      "atr": 0.2911546199794633,
+      "checked": 29965630,
+      "next_due": 29965664,
+      "price": 161.57141,
       "trends": {
-        "4H": "range",
+        "4H": "bearish",
         "Daily": "bullish"
       },
       "zones": {
