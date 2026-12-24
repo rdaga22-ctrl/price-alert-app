@@ -1,200 +1,161 @@
-"""FX pullback zones, arrival watches and closed five-minute block taps."""
+"""One persistent Daily/4H zone, one first-return alert; entry watch is silent."""
 from dataclasses import asdict
-from datetime import UTC, datetime
+from smc_alert import ordinary_touch, invalidated, overlaps, candle_details
+from structure import scan_structure
 
-from candles import window_start
-from smc_alert import invalidated, overlaps
-
-ONE_HOUR_NEEDS_DAILY_AND_4H = True
-RECENT_BOS_DAYS = 2
-
-# Proximity defaults in units of closed 4H ATR(14).
-DEFAULT_NEAR_ATR = 0.25
-DEFAULT_MIDDLE_ATR = 0.5
-DEFAULT_OUTER_ATR = 1.0
-DEFAULT_NEAR_MINUTES = 5
-DEFAULT_MIDDLE_MINUTES = 10
-DEFAULT_OUTER_MINUTES = 15
-DEFAULT_SWEEP_MINUTES = 30
+FRAMES = ("Daily", "4H")
 
 
 def zone_id(zone):
-    return f"{zone.timeframe}|{zone.end}|{zone.bullish}"
-
-
-def remember(book, candidates, parents, five, cutoff):
-    """Keep known zones across rolling provider windows."""
-    for zone in candidates:
-        key = zone_id(zone)
-        if key in book:
-            continue
-        # Past touches are mitigation. Before the 5m history begins, use
-        # closed parent ranges. For newer prices use the finer history.
-        first = five[0].start if five else None
-        historical = [b for b in parents["1H"] if first is None or b.end <= first]
-        historical.extend(b for b in five if b.end <= cutoff)
-        old_touch = any(
-            zone.end < b.end <= cutoff and overlaps(b, zone.low, zone.high)
-            for b in historical
-        )
-        old_invalid = any(
-            zone.end < b.end <= cutoff and invalidated(b, zone.bullish, zone.low, zone.high)
-            for b in parents[zone.timeframe]
-        )
-        book[key] = {"zone": asdict(zone), "state": "done" if old_touch or old_invalid else "armed"}
-
-
-def sync_parent_closes(state, parents):
-    """Cache only parent invalidations that the legacy rule would recognize."""
-    for record in state["zones"].values():
-        if record["state"] == "done":
-            continue
-        zone = record["zone"]
-        for bar in parents[zone["timeframe"]]:
-            if bar.end <= max(zone["end"], state.get("checked", 0)):
-                continue
-            if invalidated(bar, zone["bullish"], zone["low"], zone["high"]):
-                record["invalidated_at"] = bar.end
-                break
+    if zone.source is None:
+        raise ValueError("Zone source candle required")
+    return f"{zone.symbol}|{zone.timeframe}|{zone.source.end}"
 
 
 def eligible(zone, trends):
-    if not ONE_HOUR_NEEDS_DAILY_AND_4H or zone["timeframe"] != "1H":
-        return True
-    direction = "bullish" if zone["bullish"] else "bearish"
-    return trends.get("Daily") == trends.get("4H") == direction
+    opposite = "bearish" if zone["bullish"] else "bullish"
+    return all(trends.get(frame) != opposite for frame in FRAMES)
 
 
-def atr14(bars):
-    if len(bars) < 15:
-        return None
-    prior = None
-    seed = []
-    for a, b in zip(bars, bars[1:]):
-        tr = max(b.high-b.low, abs(b.high-a.close), abs(b.low-a.close))
-        # Wilder initialization with a simple average of the first 14 TRs.
-        if prior is None:
-            seed.append(tr)
-            if len(seed) == 14:
-                prior = sum(seed)/14
-        else:
-            prior = (13*prior + tr)/14
-    return prior
-
-
-def cadence(state, price, atr):
-    if any(r["state"] in ("watch", "block") for r in state["zones"].values()):
-        return DEFAULT_NEAR_MINUTES
-    if not atr or price is None:
-        return DEFAULT_SWEEP_MINUTES
-    distance = min((max(r["zone"]["low"]-price, price-r["zone"]["high"], 0) / atr
-                    for r in state["zones"].values()
-                    if r["state"] == "armed" and eligible(r["zone"], state.get("trends", {}))),
-                   default=float("inf"))
-    for limit, minutes in ((DEFAULT_NEAR_ATR, DEFAULT_NEAR_MINUTES),
-                           (DEFAULT_MIDDLE_ATR, DEFAULT_MIDDLE_MINUTES),
-                           (DEFAULT_OUTER_ATR, DEFAULT_OUTER_MINUTES)):
-        if distance <= limit:
-            return minutes
-    return DEFAULT_SWEEP_MINUTES
-
-
-def parent_closes(bar, frame):
-    instant = datetime.fromtimestamp(bar.end * 60, UTC)
-    if frame == "1H":
-        return instant.minute == 0
-    return window_start(instant, 1440 if frame == "Daily" else 240) == instant
-
-
-def break_level(bars, i, bullish):
-    """Find a k=2 swing available on this close, then require a close cross."""
-    swing = None
-    for j in range(i-2, 1, -1):
-        window = bars[j-2:j+3]
-        if any(b.end-a.end != 5 for a, b in zip(window, window[1:])):
+def remember(book, candidates, parents, bars, cutoff):
+    for zone in sorted(candidates, key=lambda z: z.end):
+        if zone.timeframe not in FRAMES or zone.source is None:
             continue
-        center = bars[j]
-        neighbors = window[:2] + window[3:]
-        if bullish and all(center.high > b.high for b in neighbors):
-            swing = (center.high, center.end)
-            break
-        if not bullish and all(center.low < b.low for b in neighbors):
-            swing = (center.low, center.end)
-            break
-    if swing is None or i == 0 or bars[i].start != bars[i-1].end:
-        return None
-    before, close = bars[i-1].close, bars[i].close
-    level, _ = swing
-    crossed = before <= level < close if bullish else before >= level > close
-    return swing if crossed else None
+        key = zone_id(zone)
+        if key not in book:
+            book[key] = {"zone": asdict(zone), "state": "armed", "notified": False,
+                         "checked": zone.end, "entries": {}}
+        elif (book[key]["zone"]["low"], book[key]["zone"]["high"]) != (zone.low, zone.high):
+            # Never silently replace the original source's boundaries.
+            book[key]["source_conflict"] = True
 
 
-def impulse_source(bars, index, bullish):
-    """Return the candle before the contiguous advance into the BOS."""
-    # The BOS candle is already part of the impulse by its closing break.
-    index -= 1
-    while index > 0:
-        bar, previous = bars[index], bars[index-1]
-        if bar.start != previous.end:
-            return None
-        if bullish:
-            advances = bar.close > previous.close and bar.high > previous.high
-        else:
-            advances = bar.close < previous.close and bar.low < previous.low
-        if not advances:
-            return bar
-        index -= 1
-    return None
-
-
-def events_for(state, symbol, bars, now):
-    recent = now - RECENT_BOS_DAYS*24*60
-    records = sorted(state["zones"].values(), key=lambda r: (r["zone"]["end"] < recent, -r["zone"]["end"]))
-    for i, bar in enumerate(bars):
-        if bar.end <= state.get("checked", 0) or bar.end > now:
+def sync_parent_closes(state, parents):
+    for r in state["zones"].values():
+        z = r["zone"]
+        if r["state"] == "retired":
             continue
-        watching = any(r["state"] in ("watch", "block") for r in records)
-        for r in records:
-            if r["state"] == "done":
+        for bar in parents.get(z["timeframe"], []):
+            if bar.end > z["end"] and invalidated(bar, z["bullish"], z["low"], z["high"]):
+                r["invalidated_at"] = min(r.get("invalidated_at", bar.end), bar.end)
+                break
+
+
+def retire(record, end):
+    record.update(state="retired", retired_at=end, reason="HTF close beyond far edge")
+    for entry in record.get("entries", {}).values():
+        if entry.get("state") != "ended":
+            entry.update(state="ended", reason="HTF close beyond far edge", ended_at=end)
+
+
+def _trend_at(changes, timestamp):
+    return next((t for end,t in reversed(changes) if end <= timestamp), None)
+
+
+def _context(state, timestamp):
+    return {frame: _trend_at(changes, timestamp) or ("unavailable" if frame=="Weekly" else "range")
+            for frame, changes in state.get("trend_history", {}).items()} or state.get("trends", {})
+
+
+def _entry_watches(record, frames, breaks, now):
+    if record["state"] != "watch":
+        return
+    z = record["zone"]
+    for frame in ("15m", "30m"):
+        entry = record["entries"].setdefault(frame, {"state":"watch", "checked":record["arrival"]})
+        if entry["state"] == "ended":
+            continue
+        by_end = {b.end:b for b in breaks.get(frame, []) if b.bullish == z["bullish"]}
+        for bar in frames.get(frame, []):
+            if not entry["checked"] < bar.end <= now:
                 continue
-            z = r["zone"]
-            if bar.end <= z["end"]:
+            if entry["state"] == "block":
+                if invalidated(bar, z["bullish"], *entry["block"]):
+                    entry.update(state="watch", last_reason="entry block invalidated")
+                elif ordinary_touch(bar, *entry["block"]):
+                    entry.update(state="ended", reason="confirmed entry block tap", ended_at=bar.end)
+            elif bar.end in by_end:
+                candidate = by_end[bar.end]
+                if candidate.source and candidate.source.end >= record["arrival"]:
+                    entry.update(state="block", bos=candidate.end,
+                                 block=[candidate.low,candidate.high],
+                                 source=candle_details(candidate.source),
+                                 news=candidate.news)
+            entry["checked"] = bar.end
+            if entry["state"] == "ended":
+                break
+
+
+def events_for(state, symbol, bars, now, *, frames=None, suppress_before=None):
+    frames = frames or {"30m": bars}
+    parents = {f:frames.get(f, []) for f in FRAMES}
+    # 30-minute candles are the first-return clock; 15m is entry context only.
+    # Earlier HTF history is used only before available 30m coverage, to avoid
+    # retroactive notification of a previously visited zone.
+    first = min((b.start if b.start is not None else b.end-30 for b in bars), default=now)
+    breaks = {f:scan_structure(symbol, f, frames.get(f, []))[1] for f in ("15m","30m")}
+    for key, r in state["zones"].items():
+        z = r["zone"]
+        if z["timeframe"] not in FRAMES or r["state"] == "retired":
+            continue
+        history = [b for b in parents[z["timeframe"]] if b.end <= first]
+        timeline = sorted(history+list(bars), key=lambda b:b.end)
+        retired = r.get("invalidated_at")
+        cutoff = state.get("checked", 0) if suppress_before is None else suppress_before
+        for bar in timeline:
+            if not max(z["end"], r.get("checked", z["end"])) < bar.end <= now:
                 continue
-            lo, hi, buy = z["low"], z["high"], z["bullish"]
-            if (r.get("invalidated_at", float("inf")) <= bar.end or
-                    (parent_closes(bar, z["timeframe"]) and invalidated(bar, buy, lo, hi))):
-                if r["state"] in ("watch", "block"):
-                    watching = False
-                r["state"] = "done"
+            if retired is not None and retired <= bar.end:
+                # If a return and invalidation share a close, invalidation wins.
+                _entry_watches(r, frames, breaks, retired-1)
+                retire(r, retired)
+                break
+            r["checked"] = bar.end
+            if symbol == "US500" and bar.high > 7424.1 and bar.close < 7424.1 and r["state"] == "armed":
+                # A same-bar grab and return has unknown ordering: only an earlier
+                # closed grab can satisfy the gate.
+                if not ordinary_touch(bar,z["low"],z["high"]):
+                    r["grab_at"] = bar.end
+            if r["state"] != "armed" or not ordinary_touch(bar,z["low"],z["high"]):
                 continue
-            base = {"zone": (lo, hi), "end": bar.end}
-            key = (symbol, z["timeframe"], z["end"], buy)
-            if r["state"] == "armed" and overlaps(bar, lo, hi):
-                r["state"] = "done"
-                if watching or not eligible(z, state.get("trends", {})):
-                    continue
-                r.update(state="watch", arrival=bar.end)
-                watching = True
-                yield {**base, "id": (*key, "zone_arrival")}
-            if r["state"] == "watch":
-                level = break_level(bars, i, buy)
-                if level is not None:
-                    source = impulse_source(bars, i, buy)
-                    if source is not None:
-                        swing_price, swing_time = level
-                        r.update(state="block", bos=bar.end, swing=swing_price,
-                                 swing_time=swing_time, block_time=source.end,
-                                 block=[source.low, source.high])
-            elif r["state"] == "block" and bar.end > r["bos"]:
-                low, high = r["block"]
-                if overlaps(bar, low, high):
-                    price = min(max(bar.open, low), high)
-                    r["state"] = "done"
-                    yield {**base, "id": (*key, "zone_tap"), "bos": r["bos"],
-                           "swing": r["swing"], "swing_time": r["swing_time"],
-                           "block": r["block"], "block_time": r.get("block_time"), "tap_price": price}
-    if bars:
-        completed = [bar for bar in bars if bar.end <= now]
-        if completed:
-            state.update(checked=completed[-1].end, price=completed[-1].close)
-    state["next_due"] = now + cadence(state, state.get("price"), state.get("atr"))
+            r.update(state="watch", arrival=bar.end, entries={})
+            context = _context(state, bar.end)
+            gate = symbol != "US500" or (r.get("grab_at",0) > z["end"] and r["grab_at"] < bar.end)
+            if not eligible(z,context):
+                r.update(state="returned", notification_reason="opposing Daily or 4H trend")
+            elif not gate:
+                r.update(state="returned", notification_reason="US500 grab not established before return")
+            elif bar.end <= cutoff or bar.end <= first:
+                r["notification_reason"] = "historical first return"
+            elif not r["notified"]:
+                r["notified"] = True
+                r["notification_reason"] = "first return queued"
+                speed = return_speed(bars,z["end"],bar.end)
+                first_start = min((b.start if b.start is not None else b.end-30 for b in bars),default=bar.end)
+                yield {"id": (symbol,z["timeframe"],z["source"]["end"],"inside_zone"),
+                       "end":bar.end, "bos":z["end"],"zone":[z["low"],z["high"]],
+                       "bullish":z["bullish"],"source":z["source"],"broken_swing":z["broken_swing"],
+                       "target":z.get("target"),"stop":z["low"] if z["bullish"] else z["high"],
+                       "speed":speed if first_start <= z["end"] else None,
+                       "news":z.get("news",False),"context":context,
+                       "sweeps":{f:next((v for t,v in reversed(h) if t<=bar.end),[]) for f,h in state.get("sweep_history",{}).items()},
+                       "us500_daily_higher_high":r.get("us500_daily_higher_high")}
+        if r["state"] != "retired":
+            _entry_watches(r,frames,breaks,now if retired is None else retired-1)
+            if retired is not None and retired <= now:
+                retire(r,retired)
+    state["checked"] = max([state.get("checked",0)]+[b.end for b in bars if b.end<=now])
+    state["next_due"] = (now//15+1)*15
+
+
+def return_speed(bars, start, end):
+    from datetime import datetime, UTC
+    from candles import NEW_YORK
+    observed = {b.end for b in bars if start < b.end <= end}
+    expected = set()
+    for timestamp in range(start+30,end+1,30):
+        local = datetime.fromtimestamp((timestamp-30)*60,UTC).astimezone(NEW_YORK)
+        if not (local.weekday()==5 or (local.weekday()==4 and local.hour>=17) or
+                (local.weekday()==6 and local.hour<17)):
+            expected.add(timestamp)
+    return len(observed) if expected==observed else None

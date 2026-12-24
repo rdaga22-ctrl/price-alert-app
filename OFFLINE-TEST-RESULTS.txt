@@ -1,0 +1,50 @@
+test_aggregation_only_closed_complete (test_confirmed_rules.Rules.test_aggregation_only_closed_complete) ... ok
+test_durable_outbox_and_no_repeat (test_confirmed_rules.Rules.test_durable_outbox_and_no_repeat) ... ok
+test_far_close_only_and_reason (test_confirmed_rules.Rules.test_far_close_only_and_reason) ... ok
+test_fvg_strict_mirror_no_limit (test_confirmed_rules.Rules.test_fvg_strict_mirror_no_limit) ... ok
+test_historical_return_no_message_and_live_zone (test_confirmed_rules.Rules.test_historical_return_no_message_and_live_zone) ... ok
+test_invalidation_before_return (test_confirmed_rules.Rules.test_invalidation_before_return) ... ok
+test_migration_quarantines_old_alerts (test_confirmed_rules.Rules.test_migration_quarantines_old_alerts) ... ok
+test_neutral_and_weekly (test_confirmed_rules.Rules.test_neutral_and_weekly) ... ok
+test_news_bos_label (test_confirmed_rules.Rules.test_news_bos_label) ... ok
+test_news_only_touch_and_ordinary_followup (test_confirmed_rules.Rules.test_news_only_touch_and_ordinary_followup) ... ok
+test_no_us500_filter_other_symbols (test_confirmed_rules.Rules.test_no_us500_filter_other_symbols) ... ok
+test_one_message_no_confirmation (test_confirmed_rules.Rules.test_one_message_no_confirmation) ... ok
+test_opposing_source_and_wicks (test_confirmed_rules.Rules.test_opposing_source_and_wicks) ... ok
+test_retired_one_hour (test_confirmed_rules.Rules.test_retired_one_hour) ... ok
+test_return_speed_not_gate (test_confirmed_rules.Rules.test_return_speed_not_gate) ... ok
+test_same_source_new_bos_even_after_retirement (test_confirmed_rules.Rules.test_same_source_new_bos_even_after_retirement) ... ok
+test_sweep_body_close (test_confirmed_rules.Rules.test_sweep_body_close) ... ok
+test_timeframe_and_symbol_are_part_of_identity (test_confirmed_rules.Rules.test_timeframe_and_symbol_are_part_of_identity) ... ok
+test_us500_grab_prior_to_touch (test_confirmed_rules.Rules.test_us500_grab_prior_to_touch) ... ok
+test_us500_higher_high_not_grab (test_confirmed_rules.Rules.test_us500_higher_high_not_grab) ... ok
+test_us500_no_grab_and_same_bar (test_confirmed_rules.Rules.test_us500_no_grab_and_same_bar) ... ok
+test_atomic_checkpoint_failure_does_not_destroy_state (test_structure_and_pipeline.Pipeline.test_atomic_checkpoint_failure_does_not_destroy_state) ... ok
+test_bearish_mirror (test_structure_and_pipeline.Pipeline.test_bearish_mirror) ... ok
+test_experimental_flags_off (test_structure_and_pipeline.Pipeline.test_experimental_flags_off) ... ok
+test_interrupted_delivery_never_retries (test_structure_and_pipeline.Pipeline.test_interrupted_delivery_never_retries) ... ok
+test_news_label_aggregation (test_structure_and_pipeline.Pipeline.test_news_label_aggregation) ... ok
+test_no_gap_no_zone (test_structure_and_pipeline.Pipeline.test_no_gap_no_zone) ... ok
+test_no_lower_low_no_reversal (test_structure_and_pipeline.Pipeline.test_no_lower_low_no_reversal) ... ok
+test_original_weekend_grid_preserved (test_structure_and_pipeline.Pipeline.test_original_weekend_grid_preserved) ... ok
+test_raw_ohlc_prepare_restart_and_delivery (test_structure_and_pipeline.Pipeline.test_raw_ohlc_prepare_restart_and_delivery) ... ok
+test_real_structure_reversal_and_source (test_structure_and_pipeline.Pipeline.test_real_structure_reversal_and_source) ... ok
+test_scan_and_watch_match (test_structure_and_pipeline.Pipeline.test_scan_and_watch_match) ... ok
+test_uncertain_delivery_never_retries (test_structure_and_pipeline.Pipeline.test_uncertain_delivery_never_retries) ... ok
+test_us500_paused_in_live_requests (test_structure_and_pipeline.Pipeline.test_us500_paused_in_live_requests) ... ok
+test_weekly_information_closed_only (test_structure_and_pipeline.Pipeline.test_weekly_information_closed_only) ... ok
+test_wick_not_bos (test_structure_and_pipeline.Pipeline.test_wick_not_bos) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.043s
+
+OK
+Telegram delivery step finished.
+Telegram delivery step finished.
+Telegram delivery step finished.
+1 new alerts prepared.
+0 new alerts prepared.
+Telegram delivery step finished.
+0 new alerts prepared.
+Telegram delivery step finished.
+Telegram delivery step finished.
