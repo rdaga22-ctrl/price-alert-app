@@ -1,19 +1,16 @@
 name: Scan markets
-
 on:
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   scan:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 35
     steps:
-      - name: Load the project files
-        uses: actions/checkout@v4
-      - name: Scan all seven markets
+      - name: Load backtest branch
+        uses: actions/checkout@v5
+      - name: Run isolated 3-year backtest
         env:
           TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
-        run: python3 scan_market.py
+        run: python3 backtest_rr.py
