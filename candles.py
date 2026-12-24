@@ -38,7 +38,7 @@ def window_start(start, minutes):
 
 
 def combine(candles, source_minutes, target_minutes, now):
-    if (source_minutes, target_minutes) not in {(5, 15), (60, 240), (60, 1440)}:
+    if (source_minutes, target_minutes) not in {(5, 15), (5, 30), (60, 240), (60, 1440)}:
         raise ValueError("Unsupported candle sizes")
     period = timedelta(minutes=source_minutes)
     groups = {}
