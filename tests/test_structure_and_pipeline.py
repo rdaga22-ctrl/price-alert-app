@@ -124,6 +124,11 @@ class Pipeline(unittest.TestCase):
                 rows=[dict(datetime=stamp.isoformat(),open=10,high=12,low=9,close=11)]
                 self.assertEqual(bool(closed_candles(rows,5,stamp+timedelta(minutes=5))),allowed)
 
+    def test_us500_paused_in_live_requests(self):
+        from scan_market import SYMBOLS, PAUSED_SYMBOLS
+        self.assertEqual(SYMBOLS, ("EUR/USD", "USD/JPY", "AUD/USD", "GBP/USD", "EUR/GBP", "XAU/USD"))
+        self.assertIn("US500", PAUSED_SYMBOLS)
+
     def test_experimental_flags_off(self):
         from part7 import enabled_symbols
         self.assertEqual(enabled_symbols(),set())
