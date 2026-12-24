@@ -31,11 +31,12 @@ test_raw_ohlc_prepare_restart_and_delivery (test_structure_and_pipeline.Pipeline
 test_real_structure_reversal_and_source (test_structure_and_pipeline.Pipeline.test_real_structure_reversal_and_source) ... ok
 test_scan_and_watch_match (test_structure_and_pipeline.Pipeline.test_scan_and_watch_match) ... ok
 test_uncertain_delivery_never_retries (test_structure_and_pipeline.Pipeline.test_uncertain_delivery_never_retries) ... ok
+test_us500_paused_in_live_requests (test_structure_and_pipeline.Pipeline.test_us500_paused_in_live_requests) ... ok
 test_weekly_information_closed_only (test_structure_and_pipeline.Pipeline.test_weekly_information_closed_only) ... ok
 test_wick_not_bos (test_structure_and_pipeline.Pipeline.test_wick_not_bos) ... ok
 
 ----------------------------------------------------------------------
-Ran 35 tests in 0.050s
+Ran 36 tests in 0.043s
 
 OK
 Telegram delivery step finished.

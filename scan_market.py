@@ -9,9 +9,11 @@ from candles import closed_candles, combine, NEW_YORK
 from smc_alert import Candle
 from structure import scan_structure, sweep_history
 
-# Existing FX pairs plus gold and the explicitly requested US500 symbol.
+# Live feed: existing FX pairs plus gold. US500 rules remain in code;
+# the instrument is paused pending a verified provider symbol and entitlement.
 ZONE_RETURN_PAIRS = ("EUR/USD", "USD/JPY", "AUD/USD", "GBP/USD", "EUR/GBP")
-SYMBOLS = (*ZONE_RETURN_PAIRS, "XAU/USD", "US500")
+SYMBOLS = (*ZONE_RETURN_PAIRS, "XAU/USD")
+PAUSED_SYMBOLS = frozenset({"US500"})
 
 
 def fetch(key, interval, count, symbols=SYMBOLS):
@@ -178,7 +180,7 @@ def main():
 
     now = datetime.now(UTC)
     hourly = fetch(key, "1h", 1200)
-    # Each batch uses seven credits. Separate them for the free plan.
+    # Each batch uses six credits. Separate them for the free plan.
     time.sleep(61)
     five_minute = fetch(key, "5min", 4200)
 

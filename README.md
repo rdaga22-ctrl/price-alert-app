@@ -41,10 +41,10 @@ patch. The final 41-test checkpoint was never recovered.
    economic calendar, guessed size threshold, or third-party service was added.
    A trusted source and mapping to candle times are needed to make this decision
    effective on live data. It is not yet a fully operational live news filter.
-2. US500 is added as the literal requested symbol. The provider's actual symbol
-   mapping, entitlements, market hours and rate limits have not been validated.
-   Existing FX trading-session aggregation is unchanged, including for US500;
-   incomplete groups are skipped. Validate instrument/session mapping separately.
+2. US500 is temporarily excluded from live scanning and experimental requests,
+   as explicitly approved. Its trading rules remain intact. The literal ticker
+   is ambiguous and the live request returned code 403. Verify the correct
+   index feed, entitlement and session before enabling it.
 3. The original Telegram duplicate, 61-pip candle, and scan discrepancy were
    addressed structurally but cannot be replayed against their real candles
    without the exact two messages and raw JSON. The historical 41-test checkpoint

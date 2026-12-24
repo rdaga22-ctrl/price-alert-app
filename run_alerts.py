@@ -8,7 +8,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from candles import closed_candles
-from scan_market import (SYMBOLS, ZONE_RETURN_PAIRS, as_bars, attach_candle_evidence,
+from scan_market import (SYMBOLS, PAUSED_SYMBOLS, ZONE_RETURN_PAIRS, as_bars, attach_candle_evidence,
                          fetch, part7_scan, refresh_zone_book, scan)
 from zone_watch import events_for
 from telegram_alerts import send_alert, DeliveryRejected
@@ -79,6 +79,7 @@ def prepare_zones():
 
 
 def prepare_batch(experimental):
+    experimental = experimental.difference(PAUSED_SYMBOLS)
     now = datetime.now(UTC)
     minute = int(now.timestamp())//60
     if not STATE.exists():
