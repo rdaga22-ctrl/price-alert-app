@@ -1,5 +1,7 @@
 {
   "checked": 29968726,
+  "delivery_inflight": {},
+  "delivery_review": {},
   "legacy_rules": {
     "queued": {},
     "zone_watches": {
