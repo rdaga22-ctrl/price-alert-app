@@ -1,5 +1,5 @@
 {
-  "checked": 29971947,
+  "checked": 29972152,
   "delivery_inflight": {},
   "delivery_review": {},
   "legacy_rules": {
@@ -620,7 +620,7 @@
   "zone_watches": {
     "AUD/USD": {
       "checked": 29970600,
-      "next_due": 29971950,
+      "next_due": 29972160,
       "sweep_history": {
         "15m": [
           [
@@ -2828,7 +2828,7 @@
     },
     "EUR/GBP": {
       "checked": 29970600,
-      "next_due": 29971950,
+      "next_due": 29972160,
       "sweep_history": {
         "15m": [
           [
@@ -6015,7 +6015,7 @@
     },
     "EUR/USD": {
       "checked": 29970600,
-      "next_due": 29971950,
+      "next_due": 29972160,
       "sweep_history": {
         "15m": [
           [
@@ -8413,7 +8413,7 @@
     },
     "GBP/USD": {
       "checked": 29970600,
-      "next_due": 29971950,
+      "next_due": 29972160,
       "sweep_history": {
         "15m": [
           [
@@ -10872,7 +10872,7 @@
     },
     "USD/JPY": {
       "checked": 29970600,
-      "next_due": 29971950,
+      "next_due": 29972160,
       "sweep_history": {
         "15m": [
           [
@@ -13449,7 +13449,7 @@
     },
     "XAU/USD": {
       "checked": 29970600,
-      "next_due": 29971950,
+      "next_due": 29972160,
       "sweep_history": {
         "15m": [
           [
