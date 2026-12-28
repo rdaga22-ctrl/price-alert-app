@@ -1,5 +1,5 @@
 {
-  "checked": 29973686,
+  "checked": 29974110,
   "delivery_inflight": {},
   "delivery_review": {},
   "legacy_rules": {
@@ -613,14 +613,89 @@
       }
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "bos": 29973960,
+      "broken_swing": {
+        "close": 1.27837,
+        "end": 29969400,
+        "high": 1.28054,
+        "low": 1.27701,
+        "news": false,
+        "non_news_closes": null,
+        "non_news_ranges": null,
+        "open": 1.27897,
+        "start": 29969160
+      },
+      "bullish": false,
+      "context": {
+        "4H": "bearish",
+        "Daily": "range",
+        "Weekly": "unavailable"
+      },
+      "end": 29973990,
+      "id": [
+        "GBP/USD",
+        "4H",
+        29969880,
+        "inside_zone"
+      ],
+      "news": false,
+      "source": {
+        "close": 1.27936,
+        "end": 29969880,
+        "high": 1.28113,
+        "low": 1.2773,
+        "news": false,
+        "non_news_closes": null,
+        "non_news_ranges": null,
+        "open": 1.27846,
+        "start": 29969640
+      },
+      "speed": 1,
+      "stop": 1.28113,
+      "sweeps": {
+        "15m": [
+          [
+            "low",
+            1.27831
+          ]
+        ],
+        "30m": [
+          [
+            "low",
+            1.27831
+          ]
+        ],
+        "4H": [
+          [
+            "low",
+            1.27701
+          ]
+        ],
+        "Daily": [
+          [
+            "low",
+            1.2919
+          ]
+        ],
+        "Weekly": []
+      },
+      "target": 1.27309,
+      "us500_daily_higher_high": null,
+      "zone": [
+        1.2773,
+        1.28113
+      ]
+    }
+  ],
   "queued": {},
   "rules_version": 2,
   "started": 29918410,
   "zone_watches": {
     "AUD/USD": {
-      "checked": 29973660,
-      "next_due": 29973690,
+      "checked": 29974110,
+      "next_due": 29974125,
       "sweep_history": {
         "15m": [
           [
@@ -1952,6 +2027,42 @@
                 0.65198
               ]
             ]
+          ],
+          [
+            29973690,
+            [
+              [
+                "low",
+                0.6507
+              ]
+            ]
+          ],
+          [
+            29973765,
+            [
+              [
+                "low",
+                0.64913
+              ]
+            ]
+          ],
+          [
+            29973795,
+            [
+              [
+                "low",
+                0.64913
+              ]
+            ]
+          ],
+          [
+            29973960,
+            [
+              [
+                "low",
+                0.64892
+              ]
+            ]
           ]
         ],
         "30m": [
@@ -2587,6 +2698,15 @@
                 0.65198
               ]
             ]
+          ],
+          [
+            29973960,
+            [
+              [
+                "low",
+                0.64892
+              ]
+            ]
           ]
         ],
         "4H": [
@@ -2827,8 +2947,8 @@
       "zones": {}
     },
     "EUR/GBP": {
-      "checked": 29973660,
-      "next_due": 29973690,
+      "checked": 29974110,
+      "next_due": 29974125,
       "sweep_history": {
         "15m": [
           [
@@ -4579,6 +4699,51 @@
                 0.83652
               ]
             ]
+          ],
+          [
+            29973765,
+            [
+              [
+                "low",
+                0.83669
+              ]
+            ]
+          ],
+          [
+            29973780,
+            [
+              [
+                "low",
+                0.83669
+              ]
+            ]
+          ],
+          [
+            29973975,
+            [
+              [
+                "low",
+                0.83667
+              ]
+            ]
+          ],
+          [
+            29974035,
+            [
+              [
+                "low",
+                0.83659
+              ]
+            ]
+          ],
+          [
+            29974050,
+            [
+              [
+                "low",
+                0.83659
+              ]
+            ]
           ]
         ],
         "30m": [
@@ -5495,6 +5660,37 @@
                 0.83642
               ]
             ]
+          ],
+          [
+            29973990,
+            [
+              [
+                "low",
+                0.83662
+              ]
+            ]
+          ],
+          [
+            29974050,
+            [
+              [
+                "high",
+                0.8371
+              ],
+              [
+                "low",
+                0.83662
+              ]
+            ]
+          ],
+          [
+            29974080,
+            [
+              [
+                "low",
+                0.83662
+              ]
+            ]
           ]
         ],
         "4H": [
@@ -6036,8 +6232,8 @@
       "zones": {}
     },
     "EUR/USD": {
-      "checked": 29973660,
-      "next_due": 29973690,
+      "checked": 29974110,
+      "next_due": 29974125,
       "sweep_history": {
         "15m": [
           [
@@ -7564,6 +7760,42 @@
                 1.06944
               ]
             ]
+          ],
+          [
+            29973765,
+            [
+              [
+                "low",
+                1.0687
+              ]
+            ]
+          ],
+          [
+            29973795,
+            [
+              [
+                "low",
+                1.0687
+              ]
+            ]
+          ],
+          [
+            29973810,
+            [
+              [
+                "low",
+                1.0687
+              ]
+            ]
+          ],
+          [
+            29974050,
+            [
+              [
+                "low",
+                1.06787
+              ]
+            ]
           ]
         ],
         "30m": [
@@ -8158,6 +8390,42 @@
                 1.07014
               ]
             ]
+          ],
+          [
+            29973720,
+            [
+              [
+                "low",
+                1.06921
+              ]
+            ]
+          ],
+          [
+            29973750,
+            [
+              [
+                "low",
+                1.06921
+              ]
+            ]
+          ],
+          [
+            29974050,
+            [
+              [
+                "low",
+                1.06755
+              ]
+            ]
+          ],
+          [
+            29974080,
+            [
+              [
+                "low",
+                1.06755
+              ]
+            ]
           ]
         ],
         "4H": [
@@ -8385,6 +8653,15 @@
                 1.07178
               ]
             ]
+          ],
+          [
+            29973720,
+            [
+              [
+                "low",
+                1.06874
+              ]
+            ]
           ]
         ],
         "Daily": [
@@ -8430,21 +8707,68 @@
           [
             29956920,
             "bearish"
+          ],
+          [
+            29973960,
+            "bullish"
           ]
         ],
         "Daily": [],
         "Weekly": []
       },
       "trends": {
-        "4H": "bearish",
+        "4H": "bullish",
         "Daily": "range",
         "Weekly": "unavailable"
       },
-      "zones": {}
+      "zones": {
+        "EUR/USD|4H|29970600": {
+          "arrival": 29974020,
+          "checked": 29974110,
+          "entries": {},
+          "notification_reason": "opposing Daily or 4H trend",
+          "notified": false,
+          "state": "returned",
+          "zone": {
+            "broken_swing": {
+              "close": 1.0699,
+              "end": 29969400,
+              "high": 1.07093,
+              "low": 1.06874,
+              "news": false,
+              "non_news_closes": null,
+              "non_news_ranges": null,
+              "open": 1.07037,
+              "start": 29969160
+            },
+            "bullish": false,
+            "end": 29973960,
+            "high": 1.07342,
+            "impulse_bars": 2,
+            "internal": false,
+            "low": 1.06944,
+            "news": false,
+            "source": {
+              "close": 1.0714,
+              "end": 29970600,
+              "high": 1.07342,
+              "low": 1.06944,
+              "news": false,
+              "non_news_closes": null,
+              "non_news_ranges": null,
+              "open": 1.07043,
+              "start": 29970360
+            },
+            "symbol": "EUR/USD",
+            "target": 1.06632,
+            "timeframe": "4H"
+          }
+        }
+      }
     },
     "GBP/USD": {
-      "checked": 29973660,
-      "next_due": 29973690,
+      "checked": 29974110,
+      "next_due": 29974125,
       "sweep_history": {
         "15m": [
           [
@@ -9825,6 +10149,33 @@
                 1.27832
               ]
             ]
+          ],
+          [
+            29973690,
+            [
+              [
+                "low",
+                1.27831
+              ]
+            ]
+          ],
+          [
+            29974020,
+            [
+              [
+                "high",
+                1.2772
+              ]
+            ]
+          ],
+          [
+            29974050,
+            [
+              [
+                "low",
+                1.27616
+              ]
+            ]
           ]
         ],
         "30m": [
@@ -10513,6 +10864,33 @@
                 1.27969
               ]
             ]
+          ],
+          [
+            29973690,
+            [
+              [
+                "low",
+                1.27831
+              ]
+            ]
+          ],
+          [
+            29974050,
+            [
+              [
+                "low",
+                1.27579
+              ]
+            ]
+          ],
+          [
+            29974080,
+            [
+              [
+                "low",
+                1.27579
+              ]
+            ]
           ]
         ],
         "4H": [
@@ -10803,6 +11181,15 @@
                 1.28113
               ]
             ]
+          ],
+          [
+            29973720,
+            [
+              [
+                "low",
+                1.27701
+              ]
+            ]
           ]
         ],
         "Daily": [
@@ -10869,7 +11256,7 @@
       },
       "zones": {
         "GBP/USD|4H|29915640": {
-          "checked": 29973660,
+          "checked": 29974110,
           "entries": {},
           "notified": false,
           "state": "armed",
@@ -10907,12 +11294,63 @@
             "target": 1.31697,
             "timeframe": "4H"
           }
+        },
+        "GBP/USD|4H|29969880": {
+          "arrival": 29973990,
+          "checked": 29974110,
+          "entries": {
+            "15m": {
+              "checked": 29974110,
+              "state": "watch"
+            },
+            "30m": {
+              "checked": 29974110,
+              "state": "watch"
+            }
+          },
+          "notification_reason": "first return queued",
+          "notified": true,
+          "state": "watch",
+          "zone": {
+            "broken_swing": {
+              "close": 1.27837,
+              "end": 29969400,
+              "high": 1.28054,
+              "low": 1.27701,
+              "news": false,
+              "non_news_closes": null,
+              "non_news_ranges": null,
+              "open": 1.27897,
+              "start": 29969160
+            },
+            "bullish": false,
+            "end": 29973960,
+            "high": 1.28113,
+            "impulse_bars": 5,
+            "internal": false,
+            "low": 1.2773,
+            "news": false,
+            "source": {
+              "close": 1.27936,
+              "end": 29969880,
+              "high": 1.28113,
+              "low": 1.2773,
+              "news": false,
+              "non_news_closes": null,
+              "non_news_ranges": null,
+              "open": 1.27846,
+              "start": 29969640
+            },
+            "symbol": "GBP/USD",
+            "target": 1.27309,
+            "timeframe": "4H"
+          }
         }
       }
     },
     "USD/JPY": {
-      "checked": 29973660,
-      "next_due": 29973690,
+      "checked": 29974110,
+      "next_due": 29974125,
       "sweep_history": {
         "15m": [
           [
@@ -12210,6 +12648,33 @@
                 161.97372
               ]
             ]
+          ],
+          [
+            29973690,
+            [
+              [
+                "high",
+                161.97372
+              ]
+            ]
+          ],
+          [
+            29973915,
+            [
+              [
+                "high",
+                162.2733
+              ]
+            ]
+          ],
+          [
+            29974035,
+            [
+              [
+                "high",
+                162.49029
+              ]
+            ]
           ]
         ],
         "30m": [
@@ -12902,6 +13367,15 @@
                 161.80608
               ]
             ]
+          ],
+          [
+            29973750,
+            [
+              [
+                "high",
+                162.15442
+              ]
+            ]
           ]
         ],
         "4H": [
@@ -13378,7 +13852,7 @@
         },
         "USD/JPY|4H|29924760": {
           "arrival": 29925480,
-          "checked": 29973660,
+          "checked": 29974110,
           "entries": {},
           "notification_reason": "opposing Daily or 4H trend",
           "notified": false,
@@ -13464,7 +13938,7 @@
           }
         },
         "USD/JPY|4H|29945400": {
-          "checked": 29973660,
+          "checked": 29974110,
           "entries": {},
           "notified": false,
           "state": "armed",
@@ -13506,8 +13980,8 @@
       }
     },
     "XAU/USD": {
-      "checked": 29973660,
-      "next_due": 29973690,
+      "checked": 29974110,
+      "next_due": 29974125,
       "sweep_history": {
         "15m": [
           [
@@ -14617,6 +15091,24 @@
                 3640.86507
               ]
             ]
+          ],
+          [
+            29973720,
+            [
+              [
+                "low",
+                3615.83474
+              ]
+            ]
+          ],
+          [
+            29974095,
+            [
+              [
+                "low",
+                3597.1223
+              ]
+            ]
           ]
         ],
         "30m": [
@@ -15248,6 +15740,33 @@
                 3640.59322
               ]
             ]
+          ],
+          [
+            29973690,
+            [
+              [
+                "high",
+                3640.86507
+              ]
+            ]
+          ],
+          [
+            29973720,
+            [
+              [
+                "low",
+                3615.83474
+              ]
+            ]
+          ],
+          [
+            29973900,
+            [
+              [
+                "low",
+                3615.83474
+              ]
+            ]
           ]
         ],
         "4H": [
@@ -15475,6 +15994,15 @@
                 3673.2295
               ]
             ]
+          ],
+          [
+            29973720,
+            [
+              [
+                "high",
+                3640.94979
+              ]
+            ]
           ]
         ],
         "Daily": [
@@ -15551,13 +16079,17 @@
           [
             29956920,
             "bearish"
+          ],
+          [
+            29973720,
+            "range"
           ]
         ],
         "Daily": [],
         "Weekly": []
       },
       "trends": {
-        "4H": "bearish",
+        "4H": "range",
         "Daily": "range",
         "Weekly": "unavailable"
       },
