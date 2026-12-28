@@ -613,83 +613,10 @@
       }
     }
   },
-  "outbox": [
-    {
-      "bos": 29973960,
-      "broken_swing": {
-        "close": 1.27837,
-        "end": 29969400,
-        "high": 1.28054,
-        "low": 1.27701,
-        "news": false,
-        "non_news_closes": null,
-        "non_news_ranges": null,
-        "open": 1.27897,
-        "start": 29969160
-      },
-      "bullish": false,
-      "context": {
-        "4H": "bearish",
-        "Daily": "range",
-        "Weekly": "unavailable"
-      },
-      "end": 29973990,
-      "id": [
-        "GBP/USD",
-        "4H",
-        29969880,
-        "inside_zone"
-      ],
-      "news": false,
-      "source": {
-        "close": 1.27936,
-        "end": 29969880,
-        "high": 1.28113,
-        "low": 1.2773,
-        "news": false,
-        "non_news_closes": null,
-        "non_news_ranges": null,
-        "open": 1.27846,
-        "start": 29969640
-      },
-      "speed": 1,
-      "stop": 1.28113,
-      "sweeps": {
-        "15m": [
-          [
-            "low",
-            1.27831
-          ]
-        ],
-        "30m": [
-          [
-            "low",
-            1.27831
-          ]
-        ],
-        "4H": [
-          [
-            "low",
-            1.27701
-          ]
-        ],
-        "Daily": [
-          [
-            "low",
-            1.2919
-          ]
-        ],
-        "Weekly": []
-      },
-      "target": 1.27309,
-      "us500_daily_higher_high": null,
-      "zone": [
-        1.2773,
-        1.28113
-      ]
-    }
-  ],
-  "queued": {},
+  "outbox": [],
+  "queued": {
+    "[\"GBP/USD\",\"4H\",29969880,\"inside_zone\"]": 29973990
+  },
   "rules_version": 2,
   "started": 29918410,
   "zone_watches": {
